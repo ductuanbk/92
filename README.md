@@ -182,6 +182,23 @@ Sửa giao diện về sau: sửa `docs/vhgp/index.html`, commit và push ảnh 
 
 Đo lường: sự kiện `vhgp_site` vào `dataLayer`, biến `vhgp_action` (`goi`, `zalo`, `dang_ky`, `phan_khu`, `video`, `tinh_dong_tien`).
 
+## Trang chủ adongland.vn mới (plugin ADL Home)
+
+Trang chủ làm lại theo hướng phục vụ người mua, cùng bộ nhận diện Á Đông Land (xanh hoàng gia #00237A đến #003FBC, xanh đậm #0A2540, vàng #C9A24E, Be Vietnam Pro):
+
+- **La bàn quyết định** ở đầu trang: chọn mục đích, ngân sách, loại hình; trang làm mờ dự án không hợp và đếm số căn thật trong tầm tiền từ bảng hàng Saigon Park, Green Paradise.
+- Dải số liệu trực tiếp (tổng căn còn hàng, giá từ của từng dự án, giờ cập nhật).
+- **12 dự án** dạng thẻ có lọc khu vực, loại hình; hai dự án có bảng hàng hiện số căn và giá từ. Menu "Dự án" xổ ra danh sách có ảnh.
+- **Cách Á Đông Land tư vấn**: lời hứa ba phần (điều phù hợp, điều cần cân nhắc, bước tiếp theo) và quy trình 4 bước.
+- **Bảng hàng hôm nay**: số căn còn hàng, giá từ, đơn giá trung vị, biểu đồ số căn theo tầm giá của hai dự án.
+- 5 bài phân tích mới nhất (lấy từ WordPress), ảnh đội ngũ thật, chủ đầu tư đối tác, 3 văn phòng, form nhận phương án (gửi qua `?api=lead`), thanh Gọi, Zalo, Nhận tư vấn trên điện thoại.
+
+Sửa nội dung: `tools/adl-home/template.html` (giao diện, chữ), danh sách dự án trong `tools/adl-home/build.py`; chạy `python3 tools/adl-home/build.py` để tạo `docs/adl/index.html`, rồi `node tools/build-adl-home-plugin.mjs` để tạo `wordpress/adl-home.zip`.
+
+Cài: Plugin › Cài mới › Tải plugin lên `adl-home.zip` › Kích hoạt. Plugin **mặc định tắt**: vào Cài đặt › ADL Home, mở link xem thử (`?adlh_preview=1`, chỉ quản trị viên, gắn noindex), ưng rồi tích "Bật trang chủ mới". Trang không chạy `<head>` của theme và plugin khác nên Site Kit, Pixel cần gắn qua ô GTM hoặc "Mã thêm vào head". Tắt plugin là trang chủ cũ trở lại.
+
+Form gửi về cùng email `LEAD_EMAIL` của dự án Apps Script công khai (dòng "Dự án" ghi "Á Đông Land: ..."). Muốn tách email nhận cho adongland.vn, cần thêm cấu hình email theo nguồn trong `leadResponse_`.
+
 ## Đưa bảng hàng lên website adongland.vn (WordPress, theme Flatsome)
 
 Website chỉ có **một trang bảng hàng công khai cho khách**, chạy trực tiếp trên adongland.vn, **không phụ thuộc GitHub**. App quản lý nội bộ vẫn dùng riêng qua link Apps Script (cần đăng nhập Google).
