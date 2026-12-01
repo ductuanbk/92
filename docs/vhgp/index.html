@@ -521,6 +521,24 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .stats-a .tw{overflow-x:auto}
 @media (max-width:900px){.stats-a .grid{grid-template-columns:1fr}}
 
+.zmapx{margin-top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:22px 24px}
+.zmapx h3{font-size:22px;color:#fff}
+.zmapx>p{color:#b9c9c6;font-size:15px;margin-top:8px;max-width:900px}
+.zmapx .tw{overflow-x:auto;margin-top:14px}
+.zmapx table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+.zmapx th,.zmapx td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;color:#e5eeeb}
+.zmapx th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#8fa5a1;font-weight:600}
+.zmapx td.n{white-space:nowrap}
+.buy{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.buy>div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.buy h3{font-family:var(--sans);font-size:17px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
+.buy h3 i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--foam);color:var(--sea)}
+.buy>div:nth-child(2) h3 i{background:#fbeee0;color:var(--hold)}
+.buy>div:nth-child(3) h3 i{background:var(--ink);color:#fff}
+.buy ul{margin:14px 0 0;padding:0 0 0 18px;display:grid;gap:9px;color:var(--text-2);font-size:15px}
+.log{max-width:880px;margin:18px auto 0;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:900px){.buy{grid-template-columns:1fr}}
+
 /* ===== Responsive ===== */
 @media (max-width:1360px){
   .nav a{padding:8px 8px;font-size:13.5px}
@@ -648,6 +666,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   <a href="#tai-chinh">Tính dòng tiền</a>
   <a href="#tien-do">Tiến độ</a>
   <a href="#phap-ly">Pháp lý</a>
+  <a href="#co-nen-mua">Có nên mua</a>
   <a href="#hoi-dap">Hỏi đáp</a>
   <a class="btn btn-gold" href="#dang-ky">Nhận bảng giá cập nhật</a>
 </div>
@@ -699,7 +718,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         <div><span>Phát triển</span><b>Vinhomes</b></div>
         <div><span>Loại hình</span><b>Nhà phố, shophouse, biệt thự, căn hộ</b></div>
         <div><span>Sở hữu</span><b>Lâu dài</b></div>
-        <div><span>Khởi công</span><b>Quý 2/2025</b></div>
+        <div><span>Khởi công</span><b>19/04/2025</b></div>
         <div><span>Hiện trạng</span><b>Đang thi công hạ tầng, thấp tầng</b></div>
       </div>
       <p class="note rv">Số liệu theo công bố của chủ đầu tư trên Vinhomes Market, đối chiếu ngày 13/09/2026. Quy mô và chỉ tiêu có thể điều chỉnh theo hồ sơ được phê duyệt.</p>
@@ -710,18 +729,19 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <h3>Thông tin chính Vinhomes Green Paradise</h3>
       <table>
         <tr><th scope="row">Tên dự án</th><td>Vinhomes Green Paradise, tên thường gọi Vinhomes Cần Giờ</td></tr>
-        <tr><th scope="row">Chủ đầu tư</th><td>Vingroup đầu tư, Vinhomes phát triển</td></tr>
+        <tr><th scope="row">Chủ đầu tư</th><td>Vingroup đầu tư, Vinhomes phát triển; pháp nhân dự án là Công ty Cổ phần Đô thị Du lịch Cần Giờ theo các thông báo về dự án</td></tr>
         <tr><th scope="row">Vị trí</th><td>Long Hòa và Cần Thạnh, Cần Giờ, TP.HCM</td></tr>
-        <tr><th scope="row">Quy mô</th><td>Khoảng 2.870 ha, mật độ xây dựng khoảng 23%</td></tr>
+        <tr><th scope="row">Quy mô</th><td>Khoảng 2.870 ha, mật độ xây dựng khoảng 23%; dân số quy hoạch khoảng 228.506 người</td></tr>
+        <tr><th scope="row">Tổng vốn đầu tư</th><td>Khoảng 217.054 tỷ đồng theo chủ trương đầu tư điều chỉnh (báo chí đưa tin)</td></tr>
         <tr><th scope="row">Phân khu</th><td>The Haven Bay (Vịnh Tiên) 771,1 ha; The Green Bay (Vịnh Ngọc) 586,9 ha; The Grand Island (Đảo Mặt Trời) 449,8 ha; The Paradise (Mũi Danh Vọng) 303,5 ha</td></tr>
         <tr><th scope="row">Loại hình</th><td>Nhà phố, shophouse, biệt thự song lập, biệt thự đơn lập, căn hộ</td></tr>
         <tr><th scope="row">Hình thức sở hữu</th><td>Lâu dài</td></tr>
-        <tr><th scope="row">Tiến độ</th><td>Khởi công quý 2/2025; tháng 11/2026 đang thi công hạ tầng nội khu và cụm thấp tầng</td></tr>
+        <tr><th scope="row">Tiến độ</th><td>Khởi công 19/04/2025; san lấp đạt hơn 76% (08/2026); tháng 11/2026 đang thi công hạ tầng nội khu và cụm thấp tầng</td></tr>
         <tr><th scope="row">Bàn giao</th><td>Chưa có mốc chung cho toàn khu, theo hợp đồng của từng mã căn</td></tr>
-        <tr><th scope="row">Hồ sơ pháp lý, tình trạng thế chấp</th><td>Chưa có trong các nguồn công khai Á Đông Land đã kiểm tra (13/09/2026). Á Đông Land đối chiếu theo hồ sơ của đúng phân khu và mã căn trước khi khách đặt cọc.</td></tr>
+        <tr><th scope="row">Hồ sơ pháp lý, tình trạng thế chấp</th><td>Quy hoạch chi tiết 1/500 được phê duyệt ngày 24/01/2025. Tháng 12/2025, 3.800 căn thấp tầng thuộc phân khu B được thông báo đủ điều kiện bán nhà ở hình thành trong tương lai (báo chí đưa tin). Tình trạng thế chấp chưa thấy công bố trong các nguồn Á Đông Land đã kiểm tra (01/12/2026); Á Đông Land đối chiếu theo hồ sơ của đúng mã căn trước khi khách đặt cọc.</td></tr>
         <tr><th scope="row">Giá tham khảo</th><td><span data-s="factprice"><!--S:factprice-->Nhà phố Vịnh Tiên 75–100 m² khoảng 12,8–19,9 tỷ đồng/căn (Vinhomes Market, 23/07/2026). Giá từng căn xem tại bảng hàng.<!--/S:factprice--></span></td></tr>
       </table>
-      <p class="note">Nguồn: công bố của chủ đầu tư trên Vinhomes Market và mặt bằng tổng thể, đối chiếu 13/09/2026; giá theo bảng hàng Á Đông Land.</p>
+      <p class="note">Nguồn: công bố của chủ đầu tư trên Vinhomes Market và mặt bằng tổng thể (đối chiếu 13/09/2026); mốc pháp lý, vốn, dân số theo báo chí đưa tin về quy hoạch 1/500 (đối chiếu 01/12/2026); giá theo bảng hàng Á Đông Land.</p>
     </div>
   </div>
 </section>
@@ -758,7 +778,20 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         </article>
       </div>
     </div>
-    <p class="note">Quy mô phân khu theo mặt bằng tổng thể của chủ đầu tư, đối chiếu ngày 02/09/2026. Ranh phân khu và chỉ tiêu quy hoạch có thể điều chỉnh theo tài liệu bán hàng mới.</p>
+    <div class="zmapx rv">
+      <h3>Tên thương mại và ký hiệu trong quy hoạch 1/500</h3>
+      <p>Quy hoạch chi tiết 1/500 (phê duyệt 24/01/2025) dùng ký hiệu phân khu A, B, C, D-E. Diện tích trong quy hoạch duyệt khác số trên mặt bằng giới thiệu của chủ đầu tư, nên khi đọc tài liệu cần biết mình đang xem bộ số nào.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Tên thương mại</th><th>Ký hiệu quy hoạch</th><th>Trên mặt bằng giới thiệu</th><th>Theo quy hoạch 1/500 (báo chí đưa tin)</th></tr></thead>
+        <tbody>
+          <tr><td>The Haven Bay, Vịnh Tiên</td><td>Phân khu A</td><td class="n">771,1 ha</td><td class="n">Khoảng 953 ha</td></tr>
+          <tr><td>The Green Bay, Vịnh Ngọc</td><td>Phân khu B</td><td class="n">586,9 ha</td><td class="n">Khoảng 659,9 ha</td></tr>
+          <tr><td>The Paradise, Mũi Danh Vọng</td><td>Phân khu C</td><td class="n">303,5 ha</td><td class="n">Chưa đối chiếu được</td></tr>
+          <tr><td>The Grand Island, Đảo Mặt Trời</td><td>Phân khu D-E</td><td class="n">449,8 ha</td><td class="n">D-E khoảng 1.208,6 ha</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Bốn tên thương mại cộng lại khoảng 2.111 ha; phần còn lại đến 2.870 ha nằm trong phân khu E và hạ tầng chung. Á Đông Land tổng hợp từ báo chí đưa tin, chưa đối chiếu bản quyết định gốc; số chính thức theo hồ sơ phân khu đang mở bán. Mặt bằng giới thiệu đối chiếu 02/09/2026.</p>
+    </div>
   </div>
 </section>
 
@@ -767,7 +800,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   <div class="wrap">
     <div class="head">
       <div><span class="eyebrow rv">Không gian sống</span><h2 class="rv" id="h-ti">Tiện ích Vinhomes Green Paradise <em>có gì</em>?</h2></div>
-      <p class="rv answer">Theo công bố của chủ đầu tư, tiện ích Vinhomes Green Paradise gồm biển hồ nước mặn Paradise Lagoon hơn 800 ha, quần thể giải trí 122 ha, nhà hát Blue Waves Theatre 7 ha, bộ đôi sân golf 18 hố 155 ha, khoảng 7.000 phòng khách sạn và cảng tàu quốc tế Landmark Harbour.</p>
+      <p class="rv answer">Theo công bố của chủ đầu tư, tiện ích Vinhomes Green Paradise gồm biển hồ nước mặn Paradise Lagoon hơn 800 ha, quần thể giải trí 122 ha, nhà hát Blue Waves Theatre 7 ha, bộ đôi sân golf 18 hố 155 ha, nhiều khách sạn 5 sao và cảng tàu quốc tế Landmark Harbour.</p>
     </div>
     <div class="bento">
       <figure class="tile t1 rv" data-lb="ti" data-full="img/lagoon.webp" data-cap="Paradise Lagoon, biển hồ nước mặn hơn 800 ha theo công bố của chủ đầu tư" style="margin:0">
@@ -792,7 +825,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       </figure>
       <figure class="tile t6 rv d2" data-lb="ti" data-full="img/amen-all.webp" data-cap="Hệ tiện ích kết nối nhu cầu ở, nghỉ dưỡng và giải trí" style="margin:0">
         <img width="960" height="548" src="img/amen-all-960.webp" alt="Phối cảnh bãi biển nhân tạo và khu dân cư" loading="lazy" decoding="async">
-        <figcaption class="cap"><div class="num">7.000<small>phòng</small></div><h3>Tổ hợp khách sạn</h3><p>Định hướng phục vụ du lịch, sự kiện, nghỉ dưỡng.</p></figcaption>
+        <figcaption class="cap"><div class="num">5<small>sao</small></div><h3>Cụm khách sạn</h3><p>Nhiều khách sạn 5 sao trên mặt bằng tổng thể.</p></figcaption>
       </figure>
     </div>
     <div class="daily">
@@ -801,7 +834,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <div class="rv d2"><b>Cảnh quan</b><span>Công viên, đường dạo, quảng trường lễ hội biển.</span></div>
       <div class="rv d3"><b>Cảng biển</b><span>Cảng tàu quốc tế Landmark Harbour tại Mũi Danh Vọng.</span></div>
     </div>
-    <p class="note">Hình ảnh là phối cảnh định hướng của chủ đầu tư. Tên gọi, quy mô và thời điểm vận hành từng tiện ích cần xác nhận theo công bố mới nhất.</p>
+    <p class="note">Hình ảnh là phối cảnh định hướng của chủ đầu tư. Quy mô biển hồ theo công bố năm 2026 là hơn 800 ha; một số tài liệu năm 2025 nêu con số nhỏ hơn. Golf 155 ha theo mặt bằng tổng thể của chủ đầu tư. Thời điểm vận hành từng tiện ích cần xác nhận theo công bố mới nhất.</p>
   </div>
 </section>
 
@@ -810,7 +843,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   <div class="wrap">
     <div class="head">
       <div><span class="eyebrow rv">Kết nối khu vực</span><h2 class="rv" id="h-vt">Vinhomes Green Paradise ở đâu, <em>đi lại thế nào</em>?</h2></div>
-      <p class="rv answer">Vinhomes Green Paradise nằm tại Long Hòa và Cần Thạnh, phía Đông Nam TP.HCM. Hiện đường bộ từ trung tâm đi qua đường Rừng Sác và phà Bình Khánh. Cầu Cần Giờ (khởi công đầu năm 2026) và đường sắt Bến Thành – Cần Giờ (mục tiêu vận hành 2028) đang triển khai.</p>
+      <p class="rv answer">Vinhomes Green Paradise nằm tại Long Hòa và Cần Thạnh, phía Đông Nam TP.HCM. Hiện đường bộ từ trung tâm đi qua đường Rừng Sác và phà Bình Khánh. Cầu Cần Giờ (dự kiến vận hành năm 2029) và đường sắt Bến Thành – Cần Giờ (dự kiến khai thác thương mại năm 2029) đang thi công.</p>
     </div>
     <div class="loc">
       <div class="loc-media rv" data-lb="vt" data-full="img/connect.webp" data-cap="Sơ đồ kết nối Vinhomes Green Paradise với trung tâm TP.HCM, nguồn chủ đầu tư">
@@ -819,13 +852,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <div>
         <div class="callout rv"><b>Hiện tại: đường Rừng Sác và phà Bình Khánh</b>Cho tới khi cầu Cần Giờ thông xe, mọi chuyến xe từ trung tâm đều phải qua phà. Giờ cao điểm cuối tuần có thể phải chờ phà. Á Đông Land khuyên khách đi thử một lần vào sáng thứ Bảy trước khi quyết định.</div>
         <ol class="tl">
-          <li class="go rv"><span class="when">Khởi công đầu năm 2026</span><h3>Cầu Cần Giờ</h3><p>Khoảng 6,3 km, 6 làn xe. Vốn sơ bộ khoảng 13.201 tỷ đồng, điều chỉnh đề xuất khoảng 13.349 tỷ đồng (06/2026).</p><span class="tag">Mục tiêu trong giai đoạn 2025–2029</span></li>
-          <li class="go rv"><span class="when">Khởi công 19/12/2025</span><h3>Đường sắt Bến Thành – Cần Giờ</h3><p>Khoảng 54 km. Vốn sơ bộ 102.430 tỷ đồng, chưa gồm khoảng 12.800 tỷ đồng giải phóng mặt bằng.</p><span class="tag">Mục tiêu vận hành năm 2028</span></li>
+          <li class="go rv"><span class="when">Khởi công 15/01/2026</span><h3>Cầu Cần Giờ</h3><p>Khoảng 6,3 km, 6 làn xe, vốn khoảng 13.201 tỷ đồng (đề xuất điều chỉnh 13.349 tỷ đồng, 06/2026). Thi công cọc từ tháng 9/2026, mục tiêu hợp long cuối năm 2028.</p><span class="tag">Dự kiến vận hành năm 2029</span></li>
+          <li class="go rv"><span class="when">Khởi công 12/2025</span><h3>Đường sắt Bến Thành – Cần Giờ</h3><p>Khoảng 54 km, vốn sơ bộ 102.430 tỷ đồng chưa gồm giải phóng mặt bằng. Đầu tháng 11/2026, khoảng 98,9% trường hợp giải phóng mặt bằng đã được duyệt phương án.</p><span class="tag">Chạy thử cuối 2028, khai thác 2029</span></li>
           <li class="go rv"><span class="when">Khởi công 01/07/2026</span><h3>Nút giao cao tốc với đường Rừng Sác</h3><p>Vốn khoảng 3.000 tỷ đồng, gồm vòng xoay, hầm chui khoảng 760 m và hạng mục cầu.</p><span class="tag">Đang cập nhật theo hợp đồng</span></li>
           <li class="go rv"><span class="when">Khởi công 10/2014</span><h3>Cao tốc Bến Lức – Long Thành</h3><p>57,8 km, 4 làn xe, tổng mức đầu tư khoảng 29.587 tỷ đồng.</p><span class="tag">Mục tiêu hoàn thành toàn tuyến năm 2026</span></li>
           <li class="rv"><span class="when">Đang chuẩn bị</span><h3>Mở rộng đường Rừng Sác</h3><p>Đoạn chính khoảng 33 km, định hướng 6 làn xe, mặt cắt khoảng 31,24 m.</p><span class="tag">Chưa có mốc cố định</span></li>
         </ol>
-        <p class="note">Số liệu hạ tầng đối chiếu ngày 13/09/2026, có thể tiếp tục thay đổi. Tiến độ thực tế phụ thuộc thủ tục, giải phóng mặt bằng và thi công; đây là biến số cần theo dõi, không phải cơ sở kỳ vọng tăng giá.</p>
+        <p class="note">Cầu Cần Giờ và đường sắt đối chiếu ngày 01/12/2026 theo báo Tuổi Trẻ, VnEconomy, Người Quan Sát; các mục còn lại đối chiếu 13/09/2026. Số liệu có thể tiếp tục thay đổi. Tiến độ thực tế phụ thuộc thủ tục, giải phóng mặt bằng và thi công; đây là biến số cần theo dõi, không phải cơ sở kỳ vọng tăng giá.</p>
       </div>
     </div>
   </div>
@@ -896,7 +929,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <section class="sec inv" id="bang-hang" aria-labelledby="h-bh">
   <div class="inv-top"><div class="wrap">
     <div class="head" style="margin-bottom:28px">
-      <div><span class="eyebrow rv" style="color:var(--gold-2)">Cập nhật trực tiếp</span><h2 class="rv" id="h-bh">Giá Vinhomes Green Paradise <em>hôm nay</em></h2></div>
+      <div><span class="eyebrow rv" style="color:var(--gold-2)">Cập nhật trực tiếp</span><h2 class="rv" id="h-bh">Giá Vinhomes Green Paradise <em data-s="month"><!--S:month-->hôm nay<!--/S:month--></em></h2></div>
       <p class="rv answer" data-s="invans"><!--S:invans-->Bảng hàng Vinhomes Green Paradise đọc thẳng từ giỏ hàng Á Đông Land, tự làm mới mỗi 2 phút. Bấm một căn để xem phiếu tính giá, layout và vị trí trên mặt bằng.<!--/S:invans--></p>
     </div>
     <div class="kpis" id="kpis" data-s="kpis"><!--S:kpis-->
@@ -985,7 +1018,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   <div class="wrap">
     <div class="head">
       <div><span class="eyebrow rv">Theo dõi triển khai</span><h2 class="rv" id="h-td">Tiến độ Vinhomes Green Paradise <em>tháng 11/2026</em></h2></div>
-      <p class="rv answer">Tháng 11/2026, công trường Vinhomes Green Paradise ghi nhận hạ tầng nội khu, trục đường chính qua khu nhà phố đã thảm nhựa, hồ cảnh quan, khu nhà thương mại và công trường nhà thi đấu. Toàn khu chưa có một mốc bàn giao chung.</p>
+      <p class="rv answer">Tháng 11/2026, công trường Vinhomes Green Paradise ghi nhận hạ tầng nội khu, trục đường chính qua khu nhà phố đã thảm nhựa, hồ cảnh quan, khu nhà thương mại và công trường nhà thi đấu. Khối lượng san lấp đạt hơn 68% (06/2026, Vinhomes Market) và hơn 76% (08/2026, Á Đông Land ghi nhận).</p>
     </div>
     <div class="prog">
       <figure class="ph p1 rv" style="margin:0" data-lb="td" data-full="img/t11-3.webp" data-cap="Toàn cảnh hồ cảnh quan và khu nhà thương mại, tháng 11/2026"><img loading="lazy" width="900" height="443" src="img/t11-3.webp" alt="Hồ cảnh quan và khu nhà thương mại Vinhomes Green Paradise tháng 11/2026" decoding="async"><span>Hồ cảnh quan và khu nhà thương mại</span></figure>
@@ -999,7 +1032,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <img src="https://i.ytimg.com/vi/3vxtsU0IRkc/maxresdefault.jpg" onerror="this.src='img/t11-3.webp'" alt="Video cập nhật dự án Vinhomes Green Paradise từ Vinhomes TV" loading="lazy" decoding="async">
       <div class="play"><i><svg><use href="#i-play"/></svg></i><span>Video cập nhật dự án từ Vinhomes TV, 18/06/2026</span></div>
     </div>
-    <p class="note">Ảnh công trường ghi nhận tháng 11/2026. Tiến độ từng lô và mốc bàn giao phải đối chiếu trên hồ sơ của đúng sản phẩm.</p>
+    <p class="note">Ảnh công trường ghi nhận tháng 11/2026. Vinhomes Market từng nêu dự kiến bàn giao những căn nhà phố đầu tiên từ tháng 8/2026; đến 01/12/2026 Á Đông Land chưa thấy thông báo chính thức về việc bàn giao. Mốc bàn giao của từng căn theo hợp đồng.</p>
   </div>
 </section>
 
@@ -1007,8 +1040,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <section class="sec" id="phap-ly" aria-labelledby="h-pl">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow rv">Hồ sơ và quyền sở hữu</span><h2 class="rv" id="h-pl">Pháp lý Vinhomes Green Paradise: <em>cần kiểm tra gì</em>?</h2></div>
-      <p class="rv answer">Vinhomes Green Paradise được chủ đầu tư công bố hình thức sở hữu lâu dài. Trước khi đặt cọc, người mua nên xem hồ sơ pháp lý của đúng phân khu đang bán, hợp đồng mẫu, bảo lãnh ngân hàng và tiêu chuẩn bàn giao của mã căn.</p>
+      <div><span class="eyebrow rv">Hồ sơ và quyền sở hữu</span><h2 class="rv" id="h-pl">Pháp lý Vinhomes Green Paradise <em>đã đến đâu</em>?</h2></div>
+      <p class="rv answer">Quy hoạch chi tiết 1/500 của Vinhomes Green Paradise được phê duyệt ngày 24/01/2025, dự án khởi công 19/04/2025. Tháng 12/2025, 3.800 căn thấp tầng phân khu B được thông báo đủ điều kiện bán nhà ở hình thành trong tương lai. Người mua vẫn cần xem giấy tờ của đúng phân khu và mã căn.</p>
     </div>
     <div class="legal">
       <div class="ltable rv">
@@ -1016,7 +1049,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         <div><span>Tổng diện tích</span><b>Khoảng 2.870 ha</b></div>
         <div><span>Mật độ xây dựng</span><b>Khoảng 23%</b></div>
         <div><span>Quy mô phát triển</span><b>4 phân khu</b></div>
-        <div><span>Khởi công</span><b>Quý 2/2025</b></div>
+        <div><span>Khởi công</span><b>19/04/2025</b></div>
         <div><span>Tình trạng</span><b>Đang xây dựng</b></div>
         <div><span>Bàn giao</span><b>Theo hợp đồng từng mã căn</b></div>
         <div><span>Hồ sơ pháp lý, thế chấp</span><b>Đối chiếu theo hồ sơ từng phân khu</b></div>
@@ -1035,7 +1068,44 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         <div class="cnt" id="checkCnt">Đã kiểm tra 0/6</div>
       </div>
     </div>
-    <p class="note">Thông số theo Vinhomes Market, đối chiếu ngày 13/09/2026. Danh mục là hướng dẫn tham khảo, không thay thế tư vấn pháp lý.</p>
+    <ol class="tl legal-tl rv" style="margin-top:34px">
+      <li class="go"><span class="when">2020</span><h3>Điều chỉnh chủ trương đầu tư</h3><p>Tổng vốn đầu tư khoảng 217.054 tỷ đồng.</p></li>
+      <li class="go"><span class="when">24/01/2025</span><h3>Phê duyệt quy hoạch chi tiết 1/500</h3><p>Dân số quy hoạch khoảng 228.506 người, chia phân khu A, B, C, D-E.</p></li>
+      <li class="go"><span class="when">19/04/2025</span><h3>Khởi công</h3><p>Khởi công dự án và san lấp lấn biển.</p></li>
+      <li class="go"><span class="when">07/2025</span><h3>Giá đất được duyệt</h3><p>Báo chí đưa tin tiền sử dụng đất khoảng 27.317 tỷ đồng.</p></li>
+      <li class="go"><span class="when">12/2025</span><h3>Đủ điều kiện bán nhà ở hình thành trong tương lai</h3><p>3.800 căn thấp tầng thuộc phân khu B được thông báo đủ điều kiện bán. Phân khu khác cần hỏi văn bản riêng.</p></li>
+      <li><span class="when">Theo từng căn</span><h3>Hợp đồng mua bán, giấy chứng nhận</h3><p>Thời điểm ký hợp đồng mua bán và cấp giấy chứng nhận ghi trong chính sách và hợp đồng của từng mã căn.</p></li>
+    </ol>
+    <p class="note">Hình thức sở hữu, mật độ theo Vinhomes Market (13/09/2026). Mốc pháp lý theo báo chí đưa tin, Á Đông Land đối chiếu 01/12/2026, chưa thay thế bản gốc văn bản. Danh mục giấy tờ là hướng dẫn tham khảo, không thay thế tư vấn pháp lý.</p>
+  </div>
+</section>
+
+<!-- ===== CÓ NÊN MUA ===== -->
+<section class="sec sec-paper" id="co-nen-mua" aria-labelledby="h-cnm">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Góc nhìn trước khi quyết định</span><h2 class="rv" id="h-cnm">Có nên mua Vinhomes Green Paradise <em>lúc này</em>?</h2></div>
+      <p class="rv answer">Vinhomes Green Paradise phù hợp người mua để ở dài hạn hoặc tích sản, chấp nhận chờ hạ tầng. Cầu Cần Giờ và đường sắt dự kiến vận hành năm 2029, cư dân thực tế còn ít, nên người cần bán lại nhanh hoặc cần dòng tiền cho thuê ngay nên cân nhắc kỹ.</p>
+    </div>
+    <div class="buy">
+      <div class="rv"><h3><i>1</i>Phù hợp với ai</h3><ul>
+        <li>Người muốn nhà phố, biệt thự ven biển trong một đô thị quy hoạch đồng bộ</li>
+        <li>Người mua tích sản, giữ từ trung hạn trở lên, không dùng vốn vay ngắn hạn</li>
+        <li>Người đã quen cách Vinhomes vận hành đại đô thị như Vinhomes Grand Park</li>
+      </ul></div>
+      <div class="rv d1"><h3><i>2</i>Điều cần cân nhắc</h3><ul>
+        <li>Tới khi cầu Cần Giờ vận hành (dự kiến 2029), đường bộ từ trung tâm vẫn qua phà Bình Khánh</li>
+        <li>Cư dân thực tế còn ít; chưa có dữ liệu giao dịch bán lại đủ dài để đánh giá thanh khoản</li>
+        <li>Mốc hạ tầng có thể thay đổi; đừng đặt kế hoạch tài chính vào một ngày thông xe cụ thể</li>
+        <li>Giá niêm yết từ trên 12 tỷ đồng mỗi căn; lịch thanh toán quyết định áp lực vốn nhiều hơn giá</li>
+      </ul></div>
+      <div class="rv d2"><h3><i>3</i>Bước tiếp theo</h3><ul>
+        <li>Xem <a href="#bang-hang">bảng hàng</a> và <a href="#phan-tich">phân tích quỹ căn</a> để khoanh vùng 2 đến 3 căn cùng tầm tiền</li>
+        <li>Nhận phiếu tính giá của các căn đó, so dòng tiền giữa thanh toán chuẩn, thanh toán sớm và vay</li>
+        <li>Đi thử đường Rừng Sác và phà vào sáng thứ Bảy, xem sa bàn và công trường</li>
+      </ul></div>
+    </div>
+    <p class="note">Góc nhìn của Á Đông Land dựa trên dữ kiện công bố đến 01/12/2026, không phải dự báo giá hay cam kết hiệu quả đầu tư.</p>
   </div>
 </section>
 
@@ -1045,8 +1115,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <div class="head" style="grid-template-columns:1fr;text-align:center;justify-items:center">
       <div><span class="eyebrow rv">Giải đáp nhanh</span><h2 class="rv" id="h-hd">Câu hỏi thường gặp về Vinhomes Green Paradise</h2></div>
     </div>
-    <div class="faq" id="faq"><details class="rv" open><summary><h3>Vinhomes Green Paradise và Vinhomes Cần Giờ có phải là một dự án?</h3><i></i></summary><div class="ans"><p>Có. Vinhomes Green Paradise là tên chủ đầu tư đặt cho dự án, còn Vinhomes Cần Giờ là cách gọi theo huyện nơi dự án nằm. Hai tên chỉ cùng một khu đô thị ở Long Hòa và Cần Thạnh.</p></div></details><details class="rv"><summary><h3>Giá Vinhomes Green Paradise rẻ nhất bao nhiêu?</h3><i></i></summary><div class="ans"><p><span data-s="faqprice"><!--S:faqprice-->Giá từng căn đang mở nằm trong bảng hàng trực tiếp trên trang này, cập nhật mỗi 2 phút.<!--/S:faqprice--></span></p><p>Để so sánh, dải giá nhà phố Vịnh Tiên 75–100 m² được công bố khoảng 12,8–19,9 tỷ đồng/căn (Vinhomes Market, 23/07/2026). Biệt thự chưa có dải giá công khai chung, mỗi căn một mức.</p></div></details><details class="rv"><summary><h3>Vinhomes Green Paradise do ai đầu tư và phát triển?</h3><i></i></summary><div class="ans"><p>Vingroup là chủ đầu tư, Vinhomes là đơn vị phát triển. Ở phía Nam, đại đô thị gần nhất của Vinhomes để tham khảo cách vận hành là Vinhomes Grand Park (khoảng 271 ha) tại TP.HCM; ngoài Bắc có Vinhomes Ocean Park (khoảng 420 ha) và Vinhomes Smart City (khoảng 280 ha).</p><p>Kinh nghiệm này là một lớp tham chiếu, không phải cam kết mọi tiêu chuẩn hay tiến độ sẽ giống nhau tại Cần Giờ.</p></div></details><details class="rv"><summary><h3>Vinhomes Green Paradise có bao nhiêu phân khu?</h3><i></i></summary><div class="ans"><p>Bốn phân khu: The Haven Bay, Vịnh Tiên khoảng 771,1 ha; The Green Bay, Vịnh Ngọc khoảng 586,9 ha; The Grand Island, Đảo Mặt Trời khoảng 449,8 ha; The Paradise, Mũi Danh Vọng khoảng 303,5 ha.</p></div></details><details class="rv"><summary><h3>Vinhomes Green Paradise khi nào bàn giao?</h3><i></i></summary><div class="ans"><p>Chưa có một ngày bàn giao chung cho cả dự án. Mỗi đợt mở bán có lịch riêng, ghi trong hợp đồng của từng căn. Khi nhận phiếu tính giá, hãy hỏi luôn mốc bàn giao của đúng mã căn đó.</p></div></details><details class="rv"><summary><h3>Cầu Cần Giờ khi nào xong?</h3><i></i></summary><div class="ans"><p>Cầu Cần Giờ dài khoảng 6,3 km, 6 làn xe, khởi công đầu năm 2026, mục tiêu hoàn thành trong giai đoạn 2025–2029. Vốn sơ bộ khoảng 13.201 tỷ đồng, tháng 6/2026 đề xuất điều chỉnh lên khoảng 13.349 tỷ đồng (số liệu đối chiếu 13/09/2026).</p></div></details><details class="rv"><summary><h3>Đi từ trung tâm TP.HCM tới Vinhomes Green Paradise bằng cách nào?</h3><i></i></summary><div class="ans"><p>Hiện tại đi đường Rừng Sác, qua phà Bình Khánh. Thời gian phụ thuộc lúc chờ phà, nên chênh nhiều giữa ngày thường và cuối tuần.</p><p>Đường sắt Bến Thành – Cần Giờ dài khoảng 54 km, khởi công 19/12/2025, mục tiêu vận hành năm 2028.</p></div></details><details class="rv"><summary><h3>Mua Vinhomes Green Paradise có vay ngân hàng được không?</h3><i></i></summary><div class="ans"><p>Được. Phiếu tính giá của từng căn trên bảng hàng có sẵn phương án vay bên cạnh thanh toán chuẩn và thanh toán sớm. Hạn mức, lãi suất và thời gian hỗ trợ lãi do ngân hàng duyệt theo hồ sơ của bạn.</p></div></details><details class="rv"><summary><h3>Người mua nên kiểm tra gì trước khi đặt cọc?</h3><i></i></summary><div class="ans"><p>Ba nhóm việc. Một, giấy tờ: pháp lý phân khu, hợp đồng mẫu, bảo lãnh ngân hàng. Hai, chính căn đó: vị trí lô trên mặt bằng, hướng, diện tích đất, diện tích xây dựng, tiêu chuẩn bàn giao. Ba, tiền: lịch thanh toán từng đợt và ưu đãi còn hạn tới ngày nào.</p></div></details><details class="rv"><summary><h3>Á Đông Land là ai?</h3><i></i></summary><div class="ans"><p>Á Đông Land là Công ty Cổ phần Đầu tư Á Đông Land, mã số thuế 0316796067, văn phòng tại T4-01 Đường T4, Khu The Manhattan, Vinhomes Grand Park, TP.HCM. Á Đông Land tư vấn và phân phối bất động sản, vận hành bảng hàng Vinhomes Green Paradise trên trang này.</p></div></details></div>
-    <p class="byline"><span>Biên soạn và vận hành: <b>Á Đông Land</b></span><!--S:author--><!--/S:author--><span>Số liệu dự án đối chiếu: <b>13/09/2026</b></span><span>Ảnh tiến độ: <b>tháng 11/2026</b></span><span>Bảng hàng cập nhật: <b data-s="upd"><!--S:upd-->trực tiếp<!--/S:upd--></b></span></p>
+    <div class="faq" id="faq"><details class="rv" open><summary><h3>Vinhomes Green Paradise và Vinhomes Cần Giờ có phải là một dự án?</h3><i></i></summary><div class="ans"><p>Có. Vinhomes Green Paradise là tên chủ đầu tư đặt cho dự án, còn Vinhomes Cần Giờ là cách gọi theo huyện nơi dự án nằm. Hai tên chỉ cùng một khu đô thị ở Long Hòa và Cần Thạnh.</p></div></details><details class="rv"><summary><h3>Giá Vinhomes Green Paradise rẻ nhất bao nhiêu?</h3><i></i></summary><div class="ans"><p><span data-s="faqprice"><!--S:faqprice-->Giá từng căn đang mở nằm trong bảng hàng trực tiếp trên trang này, cập nhật mỗi 2 phút.<!--/S:faqprice--></span></p><p>Để so sánh, dải giá nhà phố Vịnh Tiên 75–100 m² được công bố khoảng 12,8–19,9 tỷ đồng/căn (Vinhomes Market, 23/07/2026). Biệt thự chưa có dải giá công khai chung, mỗi căn một mức.</p></div></details><details class="rv"><summary><h3>Vinhomes Green Paradise do ai đầu tư và phát triển?</h3><i></i></summary><div class="ans"><p>Vingroup là chủ đầu tư, Vinhomes là đơn vị phát triển. Ở phía Nam, đại đô thị gần nhất của Vinhomes để tham khảo cách vận hành là Vinhomes Grand Park (khoảng 271 ha) tại TP.HCM; ngoài Bắc có Vinhomes Ocean Park (khoảng 420 ha) và Vinhomes Smart City (khoảng 280 ha).</p><p>Kinh nghiệm này là một lớp tham chiếu, không phải cam kết mọi tiêu chuẩn hay tiến độ sẽ giống nhau tại Cần Giờ.</p></div></details><details class="rv"><summary><h3>Vinhomes Green Paradise có bao nhiêu phân khu?</h3><i></i></summary><div class="ans"><p>Bốn phân khu: The Haven Bay, Vịnh Tiên khoảng 771,1 ha; The Green Bay, Vịnh Ngọc khoảng 586,9 ha; The Grand Island, Đảo Mặt Trời khoảng 449,8 ha; The Paradise, Mũi Danh Vọng khoảng 303,5 ha.</p></div></details><details class="rv"><summary><h3>Vinhomes Green Paradise đã đủ điều kiện mở bán chưa?</h3><i></i></summary><div class="ans"><p>Tháng 12/2025, 3.800 căn thấp tầng thuộc phân khu B được thông báo đủ điều kiện bán nhà ở hình thành trong tương lai (báo chí đưa tin). Với căn ở phân khu khác, hãy yêu cầu xem văn bản đủ điều kiện bán của đúng phân khu đó trước khi đặt cọc.</p></div></details><details class="rv"><summary><h3>Tổng vốn đầu tư và dân số Vinhomes Green Paradise là bao nhiêu?</h3><i></i></summary><div class="ans"><p>Theo chủ trương đầu tư điều chỉnh, tổng vốn khoảng 217.054 tỷ đồng. Quy hoạch chi tiết 1/500 phê duyệt ngày 24/01/2025 xác định dân số khoảng 228.506 người trên khoảng 2.870 ha.</p></div></details><details class="rv"><summary><h3>Vinhomes Green Paradise có căn hộ không?</h3><i></i></summary><div class="ans"><p>Theo giới thiệu của chủ đầu tư, căn hộ dự kiến nằm ở phân khu The Paradise (Mũi Danh Vọng). Bảng hàng Á Đông Land trên trang này hiện gồm nhà phố liền kề và biệt thự; muốn nhận thông tin căn hộ, hãy để lại số điện thoại ở cuối trang.</p></div></details><details class="rv"><summary><h3>Vinhomes Green Paradise khi nào bàn giao?</h3><i></i></summary><div class="ans"><p>Chưa có một ngày bàn giao chung cho cả dự án. Vinhomes Market từng nêu dự kiến bàn giao những căn nhà phố đầu tiên từ tháng 8/2026; Á Đông Land chưa thấy thông báo chính thức về việc đã bàn giao (01/12/2026). Mỗi đợt mở bán có lịch riêng, ghi trong hợp đồng của từng căn. Khi nhận phiếu tính giá, hãy hỏi luôn mốc bàn giao của đúng mã căn đó.</p></div></details><details class="rv"><summary><h3>Cầu Cần Giờ khi nào xong?</h3><i></i></summary><div class="ans"><p>Cầu Cần Giờ dài khoảng 6,3 km, 6 làn xe, khởi công 15/01/2026, thi công cọc từ tháng 9/2026. Mục tiêu hợp long cuối năm 2028 và đưa vào vận hành năm 2029 (báo chí đưa tin, đối chiếu 01/12/2026).</p></div></details><details class="rv"><summary><h3>Đi từ trung tâm TP.HCM tới Vinhomes Green Paradise bằng cách nào?</h3><i></i></summary><div class="ans"><p>Hiện tại đi đường Rừng Sác, qua phà Bình Khánh. Thời gian phụ thuộc lúc chờ phà, nên chênh nhiều giữa ngày thường và cuối tuần.</p><p>Đường sắt Bến Thành – Cần Giờ dài khoảng 54 km, khởi công tháng 12/2025, dự kiến chạy thử cuối năm 2028 và khai thác thương mại năm 2029.</p></div></details><details class="rv"><summary><h3>Mua Vinhomes Green Paradise có vay ngân hàng được không?</h3><i></i></summary><div class="ans"><p>Được. Phiếu tính giá của từng căn trên bảng hàng có sẵn phương án vay bên cạnh thanh toán chuẩn và thanh toán sớm. Hạn mức, lãi suất và thời gian hỗ trợ lãi do ngân hàng duyệt theo hồ sơ của bạn.</p></div></details><details class="rv"><summary><h3>Người mua nên kiểm tra gì trước khi đặt cọc?</h3><i></i></summary><div class="ans"><p>Ba nhóm việc. Một, giấy tờ: pháp lý phân khu, hợp đồng mẫu, bảo lãnh ngân hàng. Hai, chính căn đó: vị trí lô trên mặt bằng, hướng, diện tích đất, diện tích xây dựng, tiêu chuẩn bàn giao. Ba, tiền: lịch thanh toán từng đợt và ưu đãi còn hạn tới ngày nào.</p></div></details><details class="rv"><summary><h3>Á Đông Land là ai?</h3><i></i></summary><div class="ans"><p>Á Đông Land là Công ty Cổ phần Đầu tư Á Đông Land, mã số thuế 0316796067, văn phòng tại T4-01 Đường T4, Khu The Manhattan, Vinhomes Grand Park, TP.HCM. Á Đông Land tư vấn và phân phối bất động sản, vận hành bảng hàng Vinhomes Green Paradise trên trang này.</p></div></details></div>
+    <p class="byline"><span>Biên soạn và vận hành: <b>Á Đông Land</b></span><!--S:author--><!--/S:author--><span>Số liệu dự án đối chiếu: <b>01/12/2026</b></span><span>Ảnh tiến độ: <b>tháng 11/2026</b></span><span>Bảng hàng cập nhật: <b data-s="upd"><!--S:upd-->trực tiếp<!--/S:upd--></b></span></p>
+    <p class="log">Nhật ký cập nhật: 01/12/2026 bổ sung mốc pháp lý, hạ tầng tháng 11/2026, đối chiếu tên phân khu với quy hoạch 1/500, phân tích quỹ căn, mục có nên mua. 13/09/2026 đối chiếu số liệu dự án theo Vinhomes Market.</p>
   </div>
 </section>
 
@@ -1315,6 +1386,7 @@ window.ADL_SITE = {
     });
     Object.keys(L.zones).forEach(function (z) { o['zc-' + z] = L.zones[z] + ' căn đang mở'; });
     o.upd = t + ' ' + dt;
+    o.month = 'tháng ' + dt.slice(3);
     o.stats = statsHtml(L, t, dt);
     return o;
   }

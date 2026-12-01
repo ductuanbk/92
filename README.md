@@ -174,6 +174,8 @@ Căn cứ: hướng dẫn chính thức của Google Search Central (FAQ rich re
 - `robots` cho phép đoạn trích dài và ảnh lớn; canonical, Open Graph ảnh 1200×630.
 - Core Web Vitals đo bằng Chromium: LCP khoảng 0,3 giây (máy tính), 1,1 giây (điện thoại mô phỏng mạng chậm, CPU chậm 4 lần); CLS 0,001. Font tự lưu, tải trước font tiêu đề, Playfair dùng `font-display: optional`; ảnh có kích thước sẵn, ảnh dưới màn hình đầu tải trễ, ảnh 2 và 3 của hero tải sau khi trang xong.
 
+Audit 01/12/2026 (theo bộ tiêu chí seo-audit-adongland và đối chiếu các trang đang đứng đầu Google cho Vinhomes Green Paradise, Vinhomes Cần Giờ): tiêu đề 49 ký tự, mô tả 147 ký tự; chính sách bảo mật lấy trang Quyền riêng tư của WordPress; VideoObject; người phụ trách nội dung đặt trong cài đặt plugin (Person trong JSON-LD); mục **Phân tích quỹ căn** tính từ bảng hàng (theo loại hình, phân khu); bảng đối chiếu tên thương mại với phân khu A, B, C, D-E của quy hoạch 1/500; mốc pháp lý; hạ tầng cập nhật 11/2026; mục **Có nên mua** ba phần (phù hợp, cần cân nhắc, bước tiếp theo); viết lại các đoạn trùng chữ với trang dự án adongland.vn (còn khoảng 8% câu trùng, chủ yếu là số liệu). Bỏ số 7.000 phòng khách sạn vì không tìm được nguồn đối chiếu.
+
 Việc cần làm ngoài mã: xác minh tên miền trên Google Search Console và Bing Webmaster Tools (Bing cấp dữ liệu cho Copilot), gửi sitemap; theo dõi báo cáo AI trong Search Console và lượt giới thiệu từ chatgpt.com, perplexity.ai, gemini.google.com trong GA4.
 
 Sửa giao diện về sau: sửa `docs/vhgp/index.html`, commit và push ảnh nếu có ảnh mới, chạy `npm i --no-save terser` một lần rồi `node tools/build-vhgp-wordpress.mjs`, dán lại file vào WordPress.

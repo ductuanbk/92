@@ -390,6 +390,7 @@ function vhgp_live_html($L)
         $o['zc-' . $z] = $n . ' căn đang mở';
     }
     $o['upd']   = $t . ' ' . $dt;
+    $o['month'] = 'tháng ' . substr($dt, 3);
     $o['stats'] = vhgp_stats_html($L, $t, $dt);
     $o['table'] = vhgp_table_html($L, $t, $dt);
     return $o;
@@ -543,6 +544,11 @@ function vhgp_render()
     $html = str_replace("'../embed.js'", "'" . $assets . 'embed.js?v=' . VHGP_VER . "'", $html);
     // Tên miền: trang mẫu ghi vinhomesgreensparadise.vn; đổi theo website đang chạy.
     $html = str_replace(VHGP_SOURCE_DOMAIN, $home, $html);
+    // Chính sách bảo mật: dùng trang Quyền riêng tư của chính website nếu đã đặt (Cài đặt › Quyền riêng tư).
+    $privacy = function_exists('get_privacy_policy_url') ? get_privacy_policy_url() : '';
+    if ($privacy) {
+        $html = str_replace('https://adongland.vn/chinh-sach-bao-mat/" target="_blank" rel="noopener"', esc_url($privacy) . '"', $html);
+    }
     $html = str_replace('<link rel="canonical" href="' . $home . '">', '<link rel="canonical" href="' . esc_url($canonical) . '">', $html);
     $html = str_replace('<meta property="og:url" content="' . $home . '">', '<meta property="og:url" content="' . esc_url($canonical) . '">', $html);
 
