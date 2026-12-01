@@ -14,11 +14,11 @@ const between = (s, a, b) => {
   return s.slice(i + a.length, j);
 };
 
-const dirty = execSync('git status --porcelain docs/vhgp/img', { encoding: 'utf8' }).trim();
+const dirty = execSync('git status --porcelain docs/vhgp/img docs/vhgp/fonts', { encoding: 'utf8' }).trim();
 if (dirty) throw new Error('Ảnh trong docs/vhgp/img chưa commit:\n' + dirty);
-const commit = execSync('git log -1 --format=%H -- docs/vhgp/img', { encoding: 'utf8' }).trim();
+const commit = execSync('git log -1 --format=%H -- docs/vhgp/img docs/vhgp/fonts', { encoding: 'utf8' }).trim();
 const IMG = 'https://cdn.jsdelivr.net/gh/ductuanbk/92@' + commit + '/docs/vhgp/img/';
-const withImg = (s) => s.replace(/(["'(\s,])img\//g, '$1' + IMG);
+const withImg = (s) => s.replace(/(["'(\s,])(img|fonts)\//g, (m, c, d) => c + IMG.replace('/img/', '/' + d + '/'));
 
 const css = withImg(between(page, '<style>', '</style>'))
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};,])\s*/g, '$1');
@@ -27,15 +27,14 @@ let html = withImg(between(page, '<!--VH-->', '<!--/VH-->'))
   .replace(/<!--[\s\S]*?-->/g, '').replace(/\n\s*/g, '\n');
 const main = (await minify(withImg(between(page, '<script id="vhgp-main">', '</script>')), { compress: true, mangle: true, format: { comments: false } })).code;
 const embed = (await minify(read('docs/embed.js'), { compress: true, mangle: true, format: { comments: false } })).code;
-const fonts = between(page, '<link rel="stylesheet" href="', '"');
 
-const payload = JSON.stringify({ c: css, h: html, m: main, e: embed, f: fonts });
+const payload = JSON.stringify({ c: css, h: html, m: main, e: embed });
 const b64 = Buffer.from(payload, 'utf8').toString('base64');
 // Đoạn nạp cố ý không có các ký tự & < > ' " -- để WordPress/Flatsome không có gì để đổi (xem tools/build-wordpress.mjs).
 const loader = '(function(){if(window.__vhgpWp)return;var host=document.querySelector(`[data-vhgp]`);if(!host)return;window.__vhgpWp=1;' +
   'var b=atob(`' + b64 + '`),u=new Uint8Array(b.length);for(var i=0;i!==b.length;i++)u[i]=b.charCodeAt(i);' +
   'var P=JSON.parse(new TextDecoder(`utf-8`).decode(u));' +
-  'if(!document.querySelector(`link[data-vhgp-font]`)){var l=document.createElement(`link`);l.rel=`stylesheet`;l.href=P.f;l.setAttribute(`data-vhgp-font`,``);document.head.appendChild(l)}' +
+  'var fc=document.createElement(`style`);fc.textContent=P.c.slice(0,P.c.indexOf(`:host`));document.head.appendChild(fc);' +
   'var sh=host.attachShadow({mode:`open`}),st=document.createElement(`style`),t=document.createElement(`template`);st.textContent=P.c;t.innerHTML=P.h;sh.appendChild(st);sh.appendChild(t.content);' +
   // Tràn hết bề ngang màn hình dù phần tử HTML nằm trong cột có giới hạn chiều rộng của theme.
   'function fit(){host.style.marginLeft=`0px`;host.style.width=`auto`;host.style.maxWidth=`none`;var W=document.documentElement.clientWidth,x=host.getBoundingClientRect().left;host.style.marginLeft=(0-x)+`px`;host.style.width=W+`px`}' +

@@ -140,14 +140,41 @@ Mỗi lượt khách gửi form: một email về địa chỉ đặt trong Scri
 
 Gửi bằng Gmail cá nhân giới hạn khoảng 100 email mỗi ngày.
 
-### Dán lên WordPress (vinhomesgreensparadise.vn)
+### Đưa lên WordPress: cài plugin (khuyến nghị, tốt nhất cho SEO/GEO)
 
-File `wordpress/vinhomesgreensparadise-trang-chu.html` (khoảng 310 KB) chứa toàn bộ trang và bảng hàng, mã hóa base64 như đoạn bảng hàng adongland.vn, chạy trong Shadow DOM nên CSS theme không làm vỡ trang. Ảnh tải từ jsDelivr theo mã commit.
+File `wordpress/vhgp-landing.zip` (khoảng 4 MB) là plugin **VHGP Landing**. Trên trang chọn (mặc định trang chủ), plugin trả thẳng HTML dựng sẵn của trang thay cho giao diện theme: toàn bộ nội dung, bảng thông tin dự án, hỏi đáp và **bảng giá 258 căn dạng HTML thường** nằm sẵn trong mã nguồn trang. Bot tìm kiếm AI (ChatGPT Search, Claude, Perplexity) không chạy JavaScript vẫn đọc được; Google không phải chờ dựng trang.
 
-1. WordPress › Trang › trang chủ (hoặc trang mới) › **Thuộc tính trang › Mẫu: "Page - No Header / No Footer"** của Flatsome. Đoạn mã có menu, chân trang và nút gọi riêng; giữ header theme thì trang vẫn chạy, menu của trang nằm dưới header theme.
-2. Mở UX Builder, xóa nội dung cũ, thêm **một** phần tử **HTML** (Add Elements › Content › HTML), dán toàn bộ file, Apply, Update. Trang tự tràn hết bề ngang dù phần tử nằm trong cột.
-3. Plugin cache/tối ưu JS: loại trừ `vhgp`, `adl-bang-hang` và `script.google.com` khỏi Delay JavaScript, Combine/Minify inline JS.
-4. Tiêu đề và mô tả SEO đặt trong Yoast/Rank Math của trang. Nội dung trang do JavaScript dựng; Google đọc được sau khi chạy mã, nhưng chậm hơn trang HTML thường.
+1. WordPress › Plugin › Cài mới › **Tải plugin lên** › chọn `vhgp-landing.zip` › Cài đặt › Kích hoạt.
+2. **Cài đặt › VHGP Landing**: chọn trang hiển thị (mặc định Trang chủ), điền mã Google Tag Manager nếu có, dán thẻ xác minh Search Console / Bing Webmaster vào ô "Mã thêm vào head". Trang này không chạy `<head>` của theme và plugin SEO, nên tiêu đề, mô tả, canonical, Open Graph, JSON-LD đã có sẵn trong trang.
+3. Cùng trang cài đặt có bảng **kiểm tra robots.txt**: báo Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot có bị chặn không (Cloudflare có thể tự chèn dòng chặn bot AI).
+4. Quản trị viên xem lại giao diện theme cũ bằng `?vhgp_off=1`. Tắt plugin là trang trở về như trước.
+
+Số liệu bảng hàng (số căn còn hàng, giá thấp nhất, giá từ theo loại, số căn từng phân khu, bảng giá) lấy từ `?api=public`, lưu tạm 10 phút, lỗi thì dùng lần lấy gần nhất. Chữ dựng sẵn khớp từng chữ với chữ JavaScript cập nhật sau đó, nên trang không nhảy. Ảnh và font nằm trên chính tên miền (thư mục plugin).
+
+Tạo lại gói sau khi sửa `docs/vhgp/index.html` hoặc `wordpress/vhgp-landing/vhgp-landing.php`: `node tools/build-vhgp-plugin.mjs`, rồi cài đè plugin (WordPress hỏi "Thay thế bản hiện tại").
+
+### Phương án B: đoạn mã dán vào phần tử HTML
+
+`wordpress/vinhomesgreensparadise-trang-chu.html` vẫn dùng được khi không cài được plugin, nhưng nội dung dựng bằng JavaScript trong Shadow DOM: **bot AI không đọc được**, Google đọc chậm hơn. Cách dán:
+
+1. Thuộc tính trang › Mẫu "Page - No Header / No Footer" của Flatsome.
+2. UX Builder › một phần tử **HTML** › dán toàn bộ file › Update.
+3. Plugin cache/tối ưu JS: loại trừ `vhgp`, `adl-bang-hang`, `script.google.com` khỏi Delay JavaScript, Combine/Minify inline JS.
+
+### SEO và GEO kỹ thuật (12/2026)
+
+Căn cứ: hướng dẫn chính thức của Google Search Central (FAQ rich result đã ngừng từ 05/2026; llms.txt không cần cho Google Search), tài liệu bot của OpenAI (OAI-SearchBot dùng cho ChatGPT Search, GPTBot chỉ để huấn luyện), các nghiên cứu GEO (Princeton/IIT-Delhi: thêm số liệu và nguồn tăng hiển thị trong câu trả lời AI; Ahrefs: tiêu đề sát câu hỏi người dùng được ChatGPT trích nhiều hơn; schema không tạo thêm lượt trích dẫn AI).
+
+- **HTML dựng sẵn** (plugin): nội dung không phụ thuộc JavaScript.
+- **Tiêu đề mục là câu hỏi người mua thật sự gõ** ("Vinhomes Green Paradise có mấy phân khu?", "Giá Vinhomes Green Paradise hôm nay"...), câu ngay dưới trả lời thẳng, có tên dự án, con số, ngày và nguồn: AI trích riêng đoạn đó vẫn đúng nghĩa.
+- **Bảng thông tin chính** (tên, chủ đầu tư, vị trí, quy mô, phân khu, loại hình, sở hữu, tiến độ, bàn giao, hồ sơ pháp lý và tình trạng thế chấp, giá) theo các mục dự án bất động sản phải công bố; mục chưa có nguồn ghi rõ là chưa có, không bỏ trống.
+- **Giá có ngày giờ** từ bảng hàng: "Theo bảng hàng Á Đông Land cập nhật lúc ... có ... căn còn hàng, giá niêm yết thấp nhất ...".
+- Phân khu, sản phẩm, hỏi đáp là HTML có sẵn (tab chỉ ẩn bằng `hidden`), không sinh bằng JavaScript.
+- JSON-LD: RealEstateAgent (Á Đông Land, mã số thuế, địa chỉ, `sameAs` các kênh chính thức), WebSite, Place (dự án và 4 phân khu), WebPage có `dateModified`. Không dùng FAQPage (Google đã ngừng hiển thị).
+- `robots` cho phép đoạn trích dài và ảnh lớn; canonical, Open Graph ảnh 1200×630.
+- Core Web Vitals đo bằng Chromium: LCP khoảng 0,3 giây (máy tính), 1,1 giây (điện thoại mô phỏng mạng chậm, CPU chậm 4 lần); CLS 0,001. Font tự lưu, tải trước font tiêu đề, Playfair dùng `font-display: optional`; ảnh có kích thước sẵn, ảnh dưới màn hình đầu tải trễ, ảnh 2 và 3 của hero tải sau khi trang xong.
+
+Việc cần làm ngoài mã: xác minh tên miền trên Google Search Console và Bing Webmaster Tools (Bing cấp dữ liệu cho Copilot), gửi sitemap; theo dõi báo cáo AI trong Search Console và lượt giới thiệu từ chatgpt.com, perplexity.ai, gemini.google.com trong GA4.
 
 Sửa giao diện về sau: sửa `docs/vhgp/index.html`, commit và push ảnh nếu có ảnh mới, chạy `npm i --no-save terser` một lần rồi `node tools/build-vhgp-wordpress.mjs`, dán lại file vào WordPress.
 
