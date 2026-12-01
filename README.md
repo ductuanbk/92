@@ -112,6 +112,25 @@ Trang riêng cho khách hàng, đặt trên GitHub Pages. Dữ liệu lấy tr�
 4. Bật GitHub Pages: repo **Settings → Pages → Build and deployment → Deploy from a branch**, chọn nhánh chứa thư mục `docs` và thư mục `/docs`.
 5. Muốn dùng tên miền riêng (ví dụ `banghang.adongland.vn`): nhập vào ô **Custom domain** trong trang Pages, rồi tạo bản ghi CNAME trỏ về `ductuanbk.github.io` ở nhà cung cấp tên miền.
 
+## Website dự án vinhomesgreensparadise.vn (thư mục `docs/vhgp/`)
+
+Trang giới thiệu Vinhomes Green Paradise viết lại toàn bộ (12/2026): một file `docs/vhgp/index.html`, ảnh WebP đã nén trong `docs/vhgp/img/` (khoảng 3,5 MB), không cần build.
+
+- **Hero** trình chiếu 3 phối cảnh, số căn còn hàng lấy trực tiếp từ bảng hàng.
+- **Phân khu**: bản đồ tổng thể có ghim và vùng sáng theo phân khu, thẻ chi tiết (quy mô, định hướng, điểm nhấn, số căn đang mở, mặt bằng tiện ích).
+- **Tiện ích** dạng lưới ảnh, **Vị trí** dạng dòng thời gian hạ tầng, **Sản phẩm** theo tab với giá "từ" tính từ bảng hàng, bảng so sánh ba dòng sản phẩm.
+- **Bảng hàng trực tiếp**: dùng khối nhúng `docs/embed.js` (chỉ tab Quỹ căn và Mặt bằng quỹ căn), nạp khi khách cuộn gần tới.
+- **Công cụ dòng tiền** (giá, tỷ lệ vay, thời hạn, lãi suất), **danh mục pháp lý** đánh dấu được, **hỏi đáp** kèm dữ liệu FAQPage, **form** nhận bảng giá.
+- Điện thoại: thanh Gọi, Zalo, Nhận bảng giá cố định ở đáy màn hình.
+
+**Cấu hình** ở đầu thẻ `<script>` cuối file (`SITE`):
+
+- `hotline`, `hotlineText`, `zalo`: đang dùng hotline adongland.vn (0933 772 422). Hotline riêng cho domain này cần xác nhận.
+- `LEAD_URL`: địa chỉ nhận form (web app Apps Script, n8n, webhook). Để trống thì form sao chép tin nhắn đã soạn và mở Zalo.
+- `EMBED`: đường dẫn `embed.js`, thử `../embed.js` trước rồi tới jsDelivr theo mã commit.
+
+**Đưa lên tên miền**: chép cả thư mục `docs/vhgp/` cùng `docs/embed.js` (đặt ở thư mục cha) lên hosting, hoặc xem thử qua GitHub Pages tại `/vhgp/`. Đo lường: sự kiện `vhgp_site` vào `dataLayer`, biến `vhgp_action` (`goi`, `zalo`, `dang_ky`, `phan_khu`, `video`, `tinh_dong_tien`).
+
 ## Đưa bảng hàng lên website adongland.vn (WordPress, theme Flatsome)
 
 Website chỉ có **một trang bảng hàng công khai cho khách**, chạy trực tiếp trên adongland.vn, **không phụ thuộc GitHub**. App quản lý nội bộ vẫn dùng riêng qua link Apps Script (cần đăng nhập Google).
