@@ -35,6 +35,9 @@ function vhgp_opts()
         'page_id' => 0,
         'gtm'     => '',
         'head'    => '',
+        'author_name'  => '',
+        'author_title' => '',
+        'author_url'   => '',
     ));
 }
 
@@ -49,6 +52,9 @@ function vhgp_sanitize($in)
         'gtm'     => preg_match('/^GTM-[A-Z0-9]{4,12}$/', $gtm) ? $gtm : '',
         // Mã chèn vào <head> (Search Console, Facebook Pixel...). Chỉ quản trị viên có quyền unfiltered_html được lưu script.
         'head'    => current_user_can('unfiltered_html') ? $head : wp_kses_post($head),
+        'author_name'  => sanitize_text_field($in['author_name'] ?? ''),
+        'author_title' => sanitize_text_field($in['author_title'] ?? ''),
+        'author_url'   => esc_url_raw($in['author_url'] ?? ''),
     );
 }
 
@@ -89,6 +95,7 @@ function vhgp_settings_page()
     echo '<p class="description">Nội dung WordPress của trang đó không hiện nữa. Quản trị viên thêm <code>?vhgp_off=1</code> vào địa chỉ để xem bản theme cũ.</p></td></tr>';
     echo '<tr><th scope="row">Google Tag Manager</th><td><input type="text" class="regular-text" name="vhgp_opts[gtm]" value="' . esc_attr($o['gtm']) . '" placeholder="GTM-XXXXXXX"><p class="description">Trang không chạy mã &lt;head&gt; của theme và plugin khác, nên GA4, Pixel... cần gắn qua GTM hoặc ô dưới.</p></td></tr>';
     echo '<tr><th scope="row">Mã thêm vào &lt;head&gt;</th><td><textarea name="vhgp_opts[head]" rows="5" class="large-text code">' . esc_textarea($o['head']) . '</textarea><p class="description">Ví dụ thẻ xác minh Google Search Console, Bing Webmaster Tools.</p></td></tr>';
+    echo '<tr><th scope="row">Người phụ trách nội dung</th><td><input type="text" class="regular-text" name="vhgp_opts[author_name]" value="' . esc_attr($o['author_name']) . '" placeholder="Họ tên"> <input type="text" class="regular-text" name="vhgp_opts[author_title]" value="' . esc_attr($o['author_title']) . '" placeholder="Chức danh"><br><input type="url" class="large-text" name="vhgp_opts[author_url]" value="' . esc_attr($o['author_url']) . '" placeholder="Link trang giới thiệu người này (adongland.vn hoặc LinkedIn)"><p class="description">Hiện dưới phần hỏi đáp và khai báo trong dữ liệu cấu trúc (E-E-A-T). Chỉ điền người thật đã đồng ý đứng tên. Để trống thì chỉ ghi Á Đông Land.</p></td></tr>';
     echo '</table>';
     submit_button('Lưu cài đặt');
     echo '</form><hr>';
@@ -383,8 +390,96 @@ function vhgp_live_html($L)
         $o['zc-' . $z] = $n . ' căn đang mở';
     }
     $o['upd']   = $t . ' ' . $dt;
+    $o['stats'] = vhgp_stats_html($L, $t, $dt);
     $o['table'] = vhgp_table_html($L, $t, $dt);
     return $o;
+}
+
+function vhgp_ty_n($v)
+{
+    return vhgp_num($v / 1e9, $v >= 1e11 ? 0 : 1);
+}
+
+function vhgp_range($a, $b, $unit)
+{
+    return $a === $b ? $a . $unit : $a . ' – ' . $b . $unit;
+}
+
+function vhgp_median($arr)
+{
+    sort($arr);
+    return $arr ? $arr[intdiv(count($arr), 2)] : 0;
+}
+
+/** Phân tích quỹ căn theo loại hình và phân khu. Khớp từng chữ với statsHtml() trong page.html. */
+function vhgp_stats_html($L, $t, $dt)
+{
+    $types = array('lk' => 'Nhà phố liền kề', 'sh' => 'Shophouse', 'sl' => 'Biệt thự song lập', 'dl' => 'Biệt thự đơn lập');
+    $zn    = array('haven' => 'Vịnh Tiên (The Haven Bay)', 'green' => 'Vịnh Ngọc (The Green Bay)', 'island' => 'Đảo Mặt Trời (The Grand Island)', 'paradise' => 'Mũi Danh Vọng (The Paradise)');
+    $g = array();
+    $z = array();
+    $lands = array();
+    foreach ($L['units'] as $u) {
+        $k  = vhgp_norm_type($u['type'] ?? '');
+        $zk = vhgp_norm_zone($u['zone'] ?? '');
+        $pr = (float) ($u['price'] ?? 0) > 0 ? (float) $u['price'] : 0;
+        $ld = (float) ($u['land'] ?? 0) > 0 ? (float) $u['land'] : 0;
+        if (!isset($g[$k])) {
+            $g[$k] = array('n' => 0, 'lands' => array(), 'prices' => array(), 'per' => array());
+        }
+        $g[$k]['n']++;
+        if ($ld) {
+            $g[$k]['lands'][] = $ld;
+            $lk = (string) $ld;
+            $lands[$lk] = ($lands[$lk] ?? 0) + 1;
+        }
+        if ($pr) {
+            $g[$k]['prices'][] = $pr;
+            if ($ld) {
+                $g[$k]['per'][] = $pr / $ld;
+            }
+        }
+        if ($zk) {
+            if (!isset($z[$zk])) {
+                $z[$zk] = array('n' => 0, 'min' => 0);
+            }
+            $z[$zk]['n']++;
+            if ($pr && (!$z[$zk]['min'] || $pr < $z[$zk]['min'])) {
+                $z[$zk]['min'] = $pr;
+            }
+        }
+    }
+    $parts = array();
+    $rows = '';
+    $zrows = '';
+    foreach ($types as $k => $name) {
+        if (empty($g[$k])) {
+            continue;
+        }
+        $a = $g[$k];
+        $parts[] = $a['n'] . ' ' . mb_strtolower($name, 'UTF-8');
+        $rows .= '<tr><td>' . $name . '</td><td class="n">' . $a['n'] . '</td><td class="n">' . ($a['lands'] ? vhgp_range(vhgp_m2(min($a['lands'])), vhgp_m2(max($a['lands'])), ' m²') : '') . '</td><td class="n">' .
+            ($a['prices'] ? vhgp_range(vhgp_ty_n(min($a['prices'])), vhgp_ty_n(max($a['prices'])), ' tỷ') : 'Liên hệ') . '</td><td class="n">' . ($a['per'] ? vhgp_num(vhgp_median($a['per']) / 1e6) . ' tr/m²' : '') . '</td></tr>';
+    }
+    foreach ($zn as $k => $name) {
+        if (!empty($z[$k])) {
+            $zrows .= '<tr><td>' . $name . '</td><td class="n">' . $z[$k]['n'] . '</td><td class="n">' . ($z[$k]['min'] ? vhgp_ty($z[$k]['min']) : 'Liên hệ') . '</td></tr>';
+        }
+    }
+    $mode = 0;
+    $modeN = 0;
+    foreach ($lands as $k => $n) {
+        $v = (float) $k;
+        if ($n > $modeN || ($n === $modeN && $v < $mode)) {
+            $mode = $v;
+            $modeN = $n;
+        }
+    }
+    return '<p class="answer">Lúc ' . $t . ' ngày ' . $dt . ', bảng hàng Á Đông Land có ' . $L['total'] . ' căn Vinhomes Green Paradise đang chào: ' . implode(', ', $parts) . '.' .
+        ($modeN ? ' Diện tích đất phổ biến nhất là ' . vhgp_m2($mode) . ' m² (' . $modeN . ' căn).' : '') . '</p>' .
+        '<div class="grid"><div class="tw"><table><caption>Theo loại hình</caption><thead><tr><th>Loại hình</th><th>Số căn</th><th>DT đất</th><th>Giá niêm yết</th><th>Đơn giá trung vị</th></tr></thead><tbody>' . $rows . '</tbody></table></div>' .
+        '<div class="tw"><table><caption>Theo phân khu</caption><thead><tr><th>Phân khu</th><th>Số căn</th><th>Giá từ</th></tr></thead><tbody>' . $zrows . '</tbody></table></div></div>' .
+        '<p class="note">Tổng hợp từ ' . $L['total'] . ' căn đang chào (gồm căn đang giữ chỗ) trên bảng hàng Á Đông Land lúc ' . $t . ' ngày ' . $dt . '. Giá niêm yết gồm VAT và kinh phí bảo trì; đơn giá trung vị tính trên diện tích đất. Số liệu phản ánh quỹ căn đang chào, không phải toàn bộ dự án.</p>';
 }
 
 /** Bảng hàng dạng HTML thường: bot không chạy JavaScript vẫn đọc được giá từng căn. Khối bảng hàng tương tác che bảng này khi tải xong. */
@@ -455,10 +550,23 @@ function vhgp_render()
     if ($L) {
         $blocks = vhgp_live_html($L);
         $html = preg_replace_callback('#<!--S:([\w-]+)-->(.*?)<!--/S:\1-->#s', function ($m) use ($blocks) {
-            return isset($blocks[$m[1]]) ? $blocks[$m[1]] : $m[2];
+            return isset($blocks[$m[1]]) ? $blocks[$m[1]] : $m[0];
         }, $html);
         $html = str_replace('"primaryImageOfPage":', '"dateModified":"' . vhgp_time($L['at'], 'c') . '","primaryImageOfPage":', $html);
         header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $L['at']) . ' GMT');
+    }
+
+    if ($o['author_name']) {
+        $who  = $o['author_url'] ? '<a href="' . esc_url($o['author_url']) . '">' . esc_html($o['author_name']) . '</a>' : esc_html($o['author_name']);
+        $html = preg_replace('#<!--S:author-->.*?<!--/S:author-->#s', '<span>Phụ trách nội dung: <b>' . $who . '</b>' . ($o['author_title'] ? ', ' . esc_html($o['author_title']) : '') . '</span>', $html, 1);
+        $person = array('@type' => 'Person', 'name' => $o['author_name'], 'worksFor' => array('@id' => $home . '#org'));
+        if ($o['author_title']) {
+            $person['jobTitle'] = $o['author_title'];
+        }
+        if ($o['author_url']) {
+            $person['url'] = $o['author_url'];
+        }
+        $html = str_replace('"primaryImageOfPage":', '"author":' . wp_json_encode($person, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ',"primaryImageOfPage":', $html);
     }
 
     $head = '';
