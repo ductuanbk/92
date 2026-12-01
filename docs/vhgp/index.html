@@ -18,7 +18,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
 <link rel="preload" as="image" href="img/amen-all-960.webp" imagesrcset="img/amen-all-960.webp 960w, img/amen-all.webp 1300w" imagesizes="100vw">
 <style>
-:root{
+:host{all:initial;display:block}
+.vh{
   --ink:#0b2a2f; --ink-2:#123c42; --sea:#165a5a; --sea-2:#1f7a73; --foam:#e7f1ee;
   --sand:#f7f2e9; --sand-2:#efe6d6; --sand-3:#e2d5bd; --paper:#fffdf9;
   --gold:#b88a4a; --gold-2:#d9b77c; --gold-3:#f1dfbb;
@@ -30,8 +31,11 @@
   --wrap:1200px; --gut:clamp(16px,4vw,40px); --hdr:72px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 8px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--sand);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand,#f7f2e9)}
+.vh{position:relative;background:var(--sand);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;text-align:left;letter-spacing:normal}
+.vh.inset .hdr{position:absolute}
+.vh.inset.stuck .hdr{position:fixed}
 img{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -73,12 +77,12 @@ p{margin:0}
 .hdr .phone svg{width:16px;height:16px}
 .burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:transparent;margin-left:auto;place-items:center}
 .burger span{display:block;width:18px;height:1.6px;background:currentColor;margin:4px auto;transition:transform .3s,opacity .3s}
-body.menu .burger span:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
-body.menu .burger span:nth-child(2){opacity:0}
-body.menu .burger span:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+.vh.menu .burger span:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
+.vh.menu .burger span:nth-child(2){opacity:0}
+.vh.menu .burger span:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
 .sheet{position:fixed;inset:0;z-index:45;background:var(--ink);color:#fff;padding:calc(var(--hdr) + 20px) var(--gut) 40px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);overflow:auto}
-body.menu .sheet{transform:none}
-body.menu .hdr{color:#fff;background:transparent;box-shadow:none;backdrop-filter:none}
+.vh.menu .sheet{transform:none}
+.vh.menu .hdr{color:#fff;background:transparent;box-shadow:none;backdrop-filter:none}
 .sheet a{font-family:var(--serif);font-size:28px;text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .sheet .btn{margin-top:20px;font-family:var(--sans);font-size:16px;border:0}
 
@@ -458,8 +462,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   .intro-media{aspect-ratio:16/11}
 }
 @media (max-width:760px){
-  :root{--hdr:64px}
-  body{font-size:15.5px}
+  .vh{--hdr:64px;font-size:15.5px}
   .stats{grid-template-columns:1fr 1fr}
   .stat{padding:16px 12px 10px 0}
   .stat+.stat{padding-left:0;border-left:0}
@@ -506,12 +509,14 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","name":"Công ty Cổ phần Đầu tư Á Đông Land","url":"https://adongland.vn/","telephone":"+84933772422","taxID":"0316796067","address":{"@type":"PostalAddress","streetAddress":"T4-01 Đường T4, Khu The Manhattan, Vinhomes Grand Park","addressLocality":"Phường Long Bình","addressRegion":"TP. Hồ Chí Minh","addressCountry":"VN"}},
+{"@type":"Organization","name":"Công ty Cổ phần Đầu tư Á Đông Land","url":"https://adongland.vn/","telephone":"+84901303092","taxID":"0316796067","address":{"@type":"PostalAddress","streetAddress":"T4-01 Đường T4, Khu The Manhattan, Vinhomes Grand Park","addressLocality":"Phường Long Bình","addressRegion":"TP. Hồ Chí Minh","addressCountry":"VN"}},
 {"@type":"Place","name":"Vinhomes Green Paradise","alternateName":"Vinhomes Cần Giờ","address":{"@type":"PostalAddress","addressLocality":"Long Hòa, Cần Thạnh, Cần Giờ","addressRegion":"TP. Hồ Chí Minh","addressCountry":"VN"}}
 ]}
 </script>
 </head>
 <body>
+<!--VH-->
+<div class="vh" id="vh">
 
 <!-- ===== SVG dùng chung ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -545,7 +550,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <a href="#tien-do">Tiến độ</a>
     </nav>
     <div class="hdr-cta">
-      <a class="phone" data-tel href="tel:0933772422"><svg><use href="#i-phone"/></svg><span data-tel-text>0933 772 422</span></a>
+      <a class="phone" data-tel href="tel:0901303092"><svg><use href="#i-phone"/></svg><span data-tel-text>0901 30 30 92</span></a>
       <a class="btn btn-gold btn-sm" href="#dang-ky">Nhận bảng giá</a>
     </div>
     <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -694,7 +699,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     </div>
     <div class="loc">
       <div class="loc-media rv" data-lb="vt" data-full="img/connect.webp" data-cap="Sơ đồ kết nối Vinhomes Green Paradise với trung tâm TP.HCM, nguồn chủ đầu tư">
-        <img src="img/connect.webp" alt="Sơ đồ kết nối Vinhomes Green Paradise Cần Giờ với trung tâm TP.HCM" loading="lazy">
+        <img src="img/connect.webp" width="1300" height="929" alt="Sơ đồ kết nối Vinhomes Green Paradise Cần Giờ với trung tâm TP.HCM" loading="lazy">
       </div>
       <div>
         <div class="callout rv"><b>Hiện tại: đường Rừng Sác và phà Bình Khánh</b>Đây là trục đường bộ duy nhất từ trung tâm. Thời gian đi thay đổi theo giờ và tình trạng phà. Tự đi thử vào ngày thường và cuối tuần là bước kiểm chứng rẻ nhất.</div>
@@ -761,9 +766,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   </div></div>
   <div class="wrap inv-wrap">
     <div class="inv-box">
-      <div data-adl-bang-hang data-du-an="VHCG" data-tieu-de="0" id="adlBox">
+      <!--BH--><div data-adl-bang-hang data-du-an="VHCG" data-tieu-de="0" id="adlBox">
         <div class="inv-load"><div><div class="spin"></div>Đang tải bảng hàng Vinhomes Green Paradise</div></div>
-      </div>
+      </div><!--/BH-->
     </div>
     <p class="note">Giá niêm yết gồm VAT và kinh phí bảo trì, mang tính tham khảo tại thời điểm cập nhật. Giá và chính sách của từng căn có thể thay đổi theo xác nhận của chủ đầu tư.</p>
   </div>
@@ -928,14 +933,15 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
           </div>
         </div>
         <input type="hidden" name="need" value="Bảng giá cập nhật">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn btn-dark" type="submit">Nhận bảng giá cập nhật <svg><use href="#i-arrow"/></svg></button>
         <p class="priv">Thông tin chỉ dùng để gửi tài liệu và tư vấn theo chính sách bảo mật của Á Đông Land.</p>
       </div>
       <div class="ok" role="status">
         <i><svg><use href="#i-check"/></svg></i>
         <h3>Đã nhận thông tin</h3>
-        <p id="okMsg">Chuyên viên sẽ gọi lại cho bạn. Cần ngay, hãy gọi hotline hoặc nhắn Zalo.</p>
-        <a class="btn btn-dark" data-tel href="tel:0933772422"><svg><use href="#i-phone"/></svg><span data-tel-text>0933 772 422</span></a>
+        <p id="okMsg">Á Đông Land đã nhận thông tin, chuyên viên sẽ gọi lại cho bạn trong giờ làm việc. Cần ngay, hãy gọi hotline.</p>
+        <a class="btn btn-dark" data-tel href="tel:0901303092"><svg><use href="#i-phone"/></svg><span data-tel-text>0901 30 30 92</span></a>
       </div>
     </form>
   </div>
@@ -954,7 +960,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       </div>
       <div>
         <h4>Liên hệ</h4>
-        <p>Hotline: <a data-tel href="tel:0933772422"><span data-tel-text>0933 772 422</span></a></p>
+        <p>Hotline: <a data-tel href="tel:0901303092"><span data-tel-text>0901 30 30 92</span></a></p>
         <p>Zalo: <a data-zalo href="https://zalo.me/386470265573132310" target="_blank" rel="noopener">Nhắn Zalo Á Đông Land</a></p>
         <p>Website: <a href="https://adongland.vn/" target="_blank" rel="noopener">adongland.vn</a></p>
       </div>
@@ -972,13 +978,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
 <!-- Thanh liên hệ di động -->
 <nav class="dock" id="dock" aria-label="Liên hệ nhanh">
-  <a data-tel href="tel:0933772422"><svg><use href="#i-phone"/></svg>Gọi</a>
+  <a data-tel href="tel:0901303092"><svg><use href="#i-phone"/></svg>Gọi</a>
   <a data-zalo href="https://zalo.me/386470265573132310" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>Zalo</a>
   <a class="main" href="#dang-ky"><svg><use href="#i-doc"/></svg>Nhận bảng giá</a>
 </nav>
 <div class="fab" id="fab">
   <a class="z" data-zalo href="https://zalo.me/386470265573132310" target="_blank" rel="noopener" aria-label="Nhắn Zalo"><svg><use href="#i-chat"/></svg></a>
-  <a class="c" data-tel href="tel:0933772422" aria-label="Gọi hotline"><svg><use href="#i-phone"/></svg></a>
+  <a class="c" data-tel href="tel:0901303092" aria-label="Gọi hotline"><svg><use href="#i-phone"/></svg></a>
 </div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
@@ -990,19 +996,22 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   <p class="cap" id="lbCap"></p>
 </div>
 <div class="toast" id="toast" role="status"></div>
+</div>
+<!--/VH-->
 
-<script>
+<script id="vhgp-main">
 /* ===================== CẤU HÌNH =====================
- * HOTLINE: [CẦN XÁC NHẬN] cho domain vinhomesgreensparadise.vn. Đang dùng hotline adongland.vn.
- * LEAD_URL: địa chỉ nhận form (Apps Script, n8n, webhook). Để trống: form mở Zalo kèm tin nhắn đã soạn.
+ * Hotline vinhomesgreensparadise.vn: 0901 30 30 92 (quyết định của người dùng 01/12/2026).
+ * Form gửi về ?api=lead của dự án Apps Script công khai (API_URL); email nhận đặt trong Script Properties (LEAD_EMAIL).
+ * LEAD: false để tắt gửi email (form chỉ mở Zalo kèm tin nhắn đã soạn).
  */
-var SITE = {
+var SITE = window.VHGP_SITE || {
   API_URL: 'https://script.google.com/macros/s/AKfycbwwmEKbhm_tU2C0MtddBsS-3N2tqy5aAvzKPva8_XZUc_EPODnpUXyPnhk8Ia--4B59/exec',
   PROJECT: 'VHCG',
-  hotline: '0933772422',
-  hotlineText: '0933 772 422',
+  hotline: '0901303092',
+  hotlineText: '0901 30 30 92',
   zalo: 'https://zalo.me/386470265573132310',
-  LEAD_URL: '',
+  LEAD: true,
   EMBED: ['../embed.js', 'https://cdn.jsdelivr.net/gh/ductuanbk/92@861c5eebcf44d05715264d13d8577c79e924a2f2/docs/embed.js']
 };
 /* Cấu hình khối bảng hàng (docs/embed.js): chỉ giữ tab Quỹ căn và Mặt bằng quỹ căn. */
@@ -1015,8 +1024,11 @@ window.ADL_SITE = {
 
 (function () {
   'use strict';
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var ROOT = window.__VHGP_ROOT || document, HOST = window.__VHGP_HOST || null;
+  var $ = function (s, r) { return (r || ROOT).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || ROOT).querySelectorAll(s)); };
+  var VH = $('#vh');
+  function adlBox() { return $('#adlBox') || document.getElementById('adlBox'); }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function vnNum(n, d) { return Number(n).toLocaleString('vi-VN', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   function ty(v) { return vnNum(v / 1e9, v >= 1e11 ? 0 : 1) + ' tỷ'; }
@@ -1031,16 +1043,29 @@ window.ADL_SITE = {
 
   /* ===== Header, menu, scrollspy ===== */
   var hdr = $('#hdr'), dock = $('#dock'), fab = $('#fab');
+  function top0() { return HOST ? HOST.getBoundingClientRect().top + window.scrollY : 0; }
   function onScroll() {
-    var y = window.scrollY;
-    hdr.classList.toggle('solid', y > 40);
-    var show = y > window.innerHeight * 0.7;
+    var y = window.scrollY, t = top0();
+    VH.classList.toggle('inset', t > 8); VH.classList.toggle('stuck', y > t);
+    hdr.classList.toggle('solid', y > t + 40);
+    var show = y > t + window.innerHeight * 0.7;
     dock.classList.toggle('show', show); fab.classList.toggle('show', show);
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   var burger = $('#burger');
-  function menu(open) { document.body.classList.toggle('menu', open); burger.setAttribute('aria-expanded', String(open)); $('#sheet').setAttribute('aria-hidden', String(!open)); document.body.style.overflow = open ? 'hidden' : ''; }
-  burger.onclick = function () { menu(!document.body.classList.contains('menu')); };
+  function menu(open) { VH.classList.toggle('menu', open); burger.setAttribute('aria-expanded', String(open)); $('#sheet').setAttribute('aria-hidden', String(!open)); document.body.style.overflow = open ? 'hidden' : ''; }
+  burger.onclick = function () { menu(!VH.classList.contains('menu')); };
+  /* Liên kết trong trang: tự cuộn (link #id không tìm được phần tử trong Shadow DOM) */
+  ROOT.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var id = a.getAttribute('href').slice(1), t = id ? $('#' + id) : null; if (!t) return;
+    e.preventDefault();
+    var y = id === 'top' ? top0() : t.getBoundingClientRect().top + window.scrollY - hdr.offsetHeight - 8;
+    window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    if (id === 'bang-hang') loadEmbed();
+    // Ảnh tải muộn có thể đẩy vị trí: chỉnh lại một lần khi cuộn xong.
+    setTimeout(function () { var d = t.getBoundingClientRect().top - hdr.offsetHeight - 8; if (id !== 'top' && Math.abs(d) > 30) window.scrollBy({ top: d, behavior: reduce ? 'auto' : 'smooth' }); }, 1100);
+  });
   $$('#sheet a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
   var navLinks = $$('#nav a');
   if ('IntersectionObserver' in window) {
@@ -1072,10 +1097,10 @@ window.ADL_SITE = {
   function lbOpen(group, el) { lbList = $$('[data-lb="' + group + '"]').map(function (n) { return { src: n.dataset.full || n.querySelector('img').src, cap: n.dataset.cap || '' }; }); lbList.length || lbList.push({ src: el.dataset.full, cap: el.dataset.cap || '' }); lbShow(Math.max(0, $$('[data-lb="' + group + '"]').indexOf(el))); lb.classList.add('open'); document.body.style.overflow = 'hidden'; $('#lbX').focus(); }
   window.__lbOpen = function (src, cap) { lbList = [{ src: src, cap: cap }]; lbShow(0); lb.classList.add('open'); document.body.style.overflow = 'hidden'; };
   function lbClose() { lb.classList.remove('open'); document.body.style.overflow = ''; }
-  document.addEventListener('click', function (e) { var n = e.target.closest('[data-lb]'); if (n) lbOpen(n.dataset.lb, n); });
+  ROOT.addEventListener('click', function (e) { var n = e.target.closest && e.target.closest('[data-lb]'); if (n) lbOpen(n.dataset.lb, n); });
   $('#lbX').onclick = lbClose; $('#lbP').onclick = function () { lbShow(lbI - 1); }; $('#lbNx').onclick = function () { lbShow(lbI + 1); };
   lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
-  document.addEventListener('keydown', function (e) { if (!lb.classList.contains('open')) { if (e.key === 'Escape' && document.body.classList.contains('menu')) menu(false); return; } if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lbShow(lbI - 1); if (e.key === 'ArrowRight') lbShow(lbI + 1); });
+  document.addEventListener('keydown', function (e) { if (!lb.classList.contains('open')) { if (e.key === 'Escape' && VH.classList.contains('menu')) menu(false); return; } if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lbShow(lbI - 1); if (e.key === 'ArrowRight') lbShow(lbI + 1); });
   var tx = null; lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', function (e) { if (tx == null) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) lbShow(lbI + (d < 0 ? 1 : -1)); tx = null; });
 
@@ -1121,8 +1146,9 @@ window.ADL_SITE = {
   var embedLoaded = false;
   function loadEmbed(i) {
     if (embedLoaded && i == null) return; embedLoaded = true; i = i || 0;
+    if (window.__VHGP_EMBED) { try { window.__VHGP_EMBED(); return; } catch (e) { /* lỗi: tải bản ngoài */ } }
     var s = document.createElement('script'); s.src = SITE.EMBED[i]; s.async = true;
-    s.onerror = function () { if (SITE.EMBED[i + 1]) loadEmbed(i + 1); else $('#adlBox').innerHTML = '<div class="inv-load"><div>Bảng hàng tạm thời chưa tải được. Gọi <a href="tel:' + SITE.hotline + '">' + SITE.hotlineText + '</a> để nhận bảng giá.</div></div>'; };
+    s.onerror = function () { if (SITE.EMBED[i + 1]) loadEmbed(i + 1); else adlBox().innerHTML = '<div class="inv-load"><div>Bảng hàng tạm thời chưa tải được. Gọi <a href="tel:' + SITE.hotline + '">' + SITE.hotlineText + '</a> để nhận bảng giá.</div></div>'; };
     document.body.appendChild(s);
   }
   if ('IntersectionObserver' in window) {
@@ -1258,20 +1284,37 @@ window.ADL_SITE = {
 
   /* ===== Form đăng ký ===== */
   var form = $('#leadForm');
-  document.addEventListener('click', function (e) { var a = e.target.closest('[data-need]'); if (a) form.need.value = a.dataset.need; });
+  function source() {
+    var q = new URLSearchParams(location.search), out = [];
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'gclid', 'fbclid'].forEach(function (k) { if (q.get(k)) out.push(k.replace('utm_', '') + '=' + q.get(k).slice(0, 60)); });
+    if (document.referrer && document.referrer.indexOf(location.host) < 0) out.push('ref=' + document.referrer.slice(0, 120));
+    return out.join(' ') || 'Truy cập trực tiếp';
+  }
+  ROOT.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-need]'); if (a) form.need.value = a.dataset.need; });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = form.name.value.trim(), phone = form.phone.value.replace(/[^\d+]/g, ''), ok = true;
     form.name.classList.toggle('err', !name); if (!name) ok = false;
     var pOk = /^(\+?84|0)\d{9,10}$/.test(phone); form.phone.classList.toggle('err', !pOk); if (!pOk) ok = false;
     if (!ok) { toast('Vui lòng điền họ tên và số điện thoại hợp lệ'); (name ? form.phone : form.name).focus(); return; }
-    var data = { name: name, phone: phone, goal: form.goal.value, budget: form.budget.value, need: form.need.value, project: 'Vinhomes Green Paradise', page: location.href, at: new Date().toISOString() };
+    if (form.dataset.busy) return;
+    var data = { name: name, phone: phone, goal: form.goal.value, budget: form.budget.value, need: form.need.value, project: 'Vinhomes Green Paradise', pid: SITE.PROJECT, page: location.href.slice(0, 300), src: source(), website: form.website.value };
     track('dang_ky', { vhgp_need: data.need, vhgp_budget: data.budget });
     var msg = 'Tôi là ' + name + ' (' + phone + '). Tôi cần ' + data.need.toLowerCase() + ' Vinhomes Green Paradise. Mục đích: ' + data.goal + '. Ngân sách: ' + data.budget + '.';
-    function done(viaZalo) { form.classList.add('done'); if (viaZalo) $('#okMsg').textContent = 'Tin nhắn đã được sao chép. Dán vào khung chat Zalo vừa mở để gửi, hoặc gọi hotline.'; }
-    if (SITE.LEAD_URL) {
-      var fd = new FormData(); Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
-      fetch(SITE.LEAD_URL, { method: 'POST', mode: 'no-cors', body: fd }).then(function () { done(false); }).catch(function () { fallback(); });
+    function done(viaZalo) { form.classList.add('done'); if (viaZalo) $('#okMsg').textContent = 'Chưa gửi được qua website. Tin nhắn đã được sao chép, dán vào khung chat Zalo vừa mở để gửi, hoặc gọi hotline.'; }
+    if (SITE.LEAD) {
+      var btn = form.querySelector('button[type=submit]'), label = btn.innerHTML;
+      form.dataset.busy = 1; btn.disabled = true; btn.textContent = 'Đang gửi...';
+      var cb = '__vhgpLead' + Date.now(), s = document.createElement('script'), fin = false;
+      var end = function (ok) {
+        if (fin) return; fin = true; delete form.dataset.busy; btn.disabled = false; btn.innerHTML = label;
+        try { delete window[cb]; } catch (er) { window[cb] = undefined; } s.remove();
+        if (ok) done(false); else fallback();
+      };
+      window[cb] = function (r) { end(r && r.ok); };
+      s.onerror = function () { end(false); }; setTimeout(function () { end(false); }, 15000);
+      s.src = SITE.API_URL + '?api=lead&callback=' + cb + '&' + Object.keys(data).map(function (k) { return k + '=' + encodeURIComponent(data[k] || ''); }).join('&');
+      document.head.appendChild(s);
     } else fallback();
     function fallback() {
       try { navigator.clipboard.writeText(msg).catch(function () {}); } catch (err) {}

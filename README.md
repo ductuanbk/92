@@ -123,13 +123,35 @@ Trang giới thiệu Vinhomes Green Paradise viết lại toàn bộ (12/2026): 
 - **Công cụ dòng tiền** (giá, tỷ lệ vay, thời hạn, lãi suất), **danh mục pháp lý** đánh dấu được, **hỏi đáp** kèm dữ liệu FAQPage, **form** nhận bảng giá.
 - Điện thoại: thanh Gọi, Zalo, Nhận bảng giá cố định ở đáy màn hình.
 
-**Cấu hình** ở đầu thẻ `<script>` cuối file (`SITE`):
+**Cấu hình** ở đầu thẻ `<script id="vhgp-main">` (`SITE`):
 
-- `hotline`, `hotlineText`, `zalo`: đang dùng hotline adongland.vn (0933 772 422). Hotline riêng cho domain này cần xác nhận.
-- `LEAD_URL`: địa chỉ nhận form (web app Apps Script, n8n, webhook). Để trống thì form sao chép tin nhắn đã soạn và mở Zalo.
-- `EMBED`: đường dẫn `embed.js`, thử `../embed.js` trước rồi tới jsDelivr theo mã commit.
+- `hotline`, `hotlineText`, `zalo`: hotline riêng của vinhomesgreensparadise.vn là **0901 30 30 92** (quyết định 01/12/2026).
+- `LEAD`: form gửi về `?api=lead` của dự án Apps Script công khai (`API_URL`). Lỗi hoặc quá 15 giây không phản hồi thì form sao chép tin nhắn và mở Zalo.
+- `EMBED`: đường dẫn `embed.js` cho bản chạy độc lập (bản WordPress đã gồm sẵn mã bảng hàng).
 
-**Đưa lên tên miền**: chép cả thư mục `docs/vhgp/` cùng `docs/embed.js` (đặt ở thư mục cha) lên hosting, hoặc xem thử qua GitHub Pages tại `/vhgp/`. Đo lường: sự kiện `vhgp_site` vào `dataLayer`, biến `vhgp_action` (`goi`, `zalo`, `dang_ky`, `phan_khu`, `video`, `tinh_dong_tien`).
+### Form gửi email (dự án Apps Script công khai)
+
+Mỗi lượt khách gửi form: một email về địa chỉ đặt trong Script Properties và một dòng trong tab `LEAD WEBSITE` (tự tạo) của file Sheet VHCG. Có ô bẫy chống bot, cùng số điện thoại trong 10 phút chỉ gửi một lần, tối đa 40 email mỗi giờ. Email nhận **không ghi trong mã** vì repo công khai.
+
+1. Mở dự án **Bảng hàng công khai Á Đông Land**, dán đè `Code.gs` (từ `apps-script/`) và `appsscript.json` (từ `public-script/`, đã thêm quyền gửi email `script.send_mail`).
+2. **Cài đặt dự án › Thuộc tính tập lệnh › Thêm thuộc tính**: khóa `LEAD_EMAIL`, giá trị là email nhận (nhiều email cách nhau dấu phẩy).
+3. Chọn hàm `guiThuEmailForm`, bấm **Chạy**, cho phép quyền gửi email. Hộp thư nhận được thư "Khách thử" là xong.
+4. **Triển khai › Quản lý các lần triển khai › Chỉnh sửa › Phiên bản mới** (giữ nguyên link `/exec`).
+
+Gửi bằng Gmail cá nhân giới hạn khoảng 100 email mỗi ngày.
+
+### Dán lên WordPress (vinhomesgreensparadise.vn)
+
+File `wordpress/vinhomesgreensparadise-trang-chu.html` (khoảng 310 KB) chứa toàn bộ trang và bảng hàng, mã hóa base64 như đoạn bảng hàng adongland.vn, chạy trong Shadow DOM nên CSS theme không làm vỡ trang. Ảnh tải từ jsDelivr theo mã commit.
+
+1. WordPress › Trang › trang chủ (hoặc trang mới) › **Thuộc tính trang › Mẫu: "Page - No Header / No Footer"** của Flatsome. Đoạn mã có menu, chân trang và nút gọi riêng; giữ header theme thì trang vẫn chạy, menu của trang nằm dưới header theme.
+2. Mở UX Builder, xóa nội dung cũ, thêm **một** phần tử **HTML** (Add Elements › Content › HTML), dán toàn bộ file, Apply, Update. Trang tự tràn hết bề ngang dù phần tử nằm trong cột.
+3. Plugin cache/tối ưu JS: loại trừ `vhgp`, `adl-bang-hang` và `script.google.com` khỏi Delay JavaScript, Combine/Minify inline JS.
+4. Tiêu đề và mô tả SEO đặt trong Yoast/Rank Math của trang. Nội dung trang do JavaScript dựng; Google đọc được sau khi chạy mã, nhưng chậm hơn trang HTML thường.
+
+Sửa giao diện về sau: sửa `docs/vhgp/index.html`, commit và push ảnh nếu có ảnh mới, chạy `npm i --no-save terser` một lần rồi `node tools/build-vhgp-wordpress.mjs`, dán lại file vào WordPress.
+
+Đo lường: sự kiện `vhgp_site` vào `dataLayer`, biến `vhgp_action` (`goi`, `zalo`, `dang_ky`, `phan_khu`, `video`, `tinh_dong_tien`).
 
 ## Đưa bảng hàng lên website adongland.vn (WordPress, theme Flatsome)
 

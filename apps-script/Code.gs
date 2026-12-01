@@ -13,6 +13,7 @@ function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.api === 'public') return publicResponse_(p);
   if (p.api === 'ptg') return ptgResponse_(p);
+  if (p.api === 'lead') return jsonOut_(leadResponse_(p), p);
   // Dự án công khai (có file PublicOnly.gs) chỉ phục vụ dữ liệu công khai, không mở app nội bộ.
   if (isPublicOnly_()) return ContentService.createTextOutput('Bảng hàng Á Đông Land: dùng ?api=public');
   return HtmlService.createHtmlOutputFromFile('Index')
@@ -52,6 +53,71 @@ function publicResponse_(p) {
     body = { ok: false, error: 'Bảng hàng tạm thời chưa tải được.' };
   }
   return jsonOut_(body, p);
+}
+
+// ═════════════════════════════ Form khách để lại thông tin trên website ═════════════════════════════
+/**
+ * ?api=lead&name=&phone=&goal=&budget=&need=&project=&pid=&page=&src=&callback=
+ * Gửi email về địa chỉ trong Script Properties (khóa LEAD_EMAIL, nhiều địa chỉ cách nhau dấu phẩy)
+ * và ghi thêm một dòng vào tab "LEAD WEBSITE" của file Sheet dự án (pid). Email không ghi trong mã
+ * vì repo công khai: đặt ở Cài đặt dự án › Thuộc tính tập lệnh.
+ * Chống spam: ô bẫy "website", trùng số điện thoại trong 10 phút chỉ gửi một lần, tối đa 40 email mỗi giờ.
+ */
+function leadResponse_(p) {
+  try {
+    if (p.website) return { ok: true }; // ô bẫy: người thật không điền
+    var clean = function (v, n) { return String(v || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); };
+    var name = clean(p.name, 80), phone = String(p.phone || '').replace(/[^\d+]/g, '').slice(0, 15);
+    if (!name || !/^(\+?84|0)\d{9,10}$/.test(phone)) return { ok: false, error: 'Thiếu họ tên hoặc số điện thoại chưa đúng.' };
+    var to = PropertiesService.getScriptProperties().getProperty('LEAD_EMAIL');
+    if (!to) return { ok: false, error: 'Chưa cấu hình email nhận (LEAD_EMAIL).' };
+    var cache = CacheService.getScriptCache();
+    if (cache.get('lead_' + phone)) return { ok: true, dup: true };
+    var hourKey = 'lead_h_' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMddHH');
+    var count = Number(cache.get(hourKey) || 0);
+    if (count >= 40) return { ok: false, error: 'Hệ thống đang bận, vui lòng gọi hotline.' };
+    var lead = {
+      name: name, phone: phone, goal: clean(p.goal, 40), budget: clean(p.budget, 40), need: clean(p.need, 80),
+      project: clean(p.project, 80) || 'Website', page: clean(p.page, 300), src: clean(p.src, 300),
+      at: Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm')
+    };
+    var rows = [['Họ tên', lead.name], ['Số điện thoại', lead.phone], ['Mục đích', lead.goal], ['Ngân sách', lead.budget],
+      ['Nhu cầu', lead.need], ['Dự án', lead.project], ['Thời gian', lead.at], ['Trang', lead.page], ['Nguồn', lead.src]];
+    var esc = function (v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    MailApp.sendEmail({
+      to: to,
+      subject: '[Khách mới] ' + lead.name + ' ' + lead.phone + ' | ' + lead.project,
+      name: 'Website ' + lead.project,
+      body: rows.filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n'),
+      htmlBody: '<table style="border-collapse:collapse;font:14px Arial,sans-serif">' + rows.filter(function (r) { return r[1]; }).map(function (r) {
+        var v = r[0] === 'Số điện thoại' ? '<a href="tel:' + esc(r[1]) + '">' + esc(r[1]) + '</a>' : esc(r[1]);
+        return '<tr><td style="padding:6px 14px 6px 0;color:#667">' + r[0] + '</td><td style="padding:6px 0"><b>' + v + '</b></td></tr>';
+      }).join('') + '</table>'
+    });
+    cache.put('lead_' + phone, '1', 600);
+    cache.put(hourKey, String(count + 1), 3600);
+    try { logLead_(p.pid, lead); } catch (e) { /* email đã gửi; lỗi ghi sheet không chặn khách */ }
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: 'Chưa gửi được, vui lòng gọi hotline.' };
+  }
+}
+
+function logLead_(pid, lead) {
+  var project = CONFIG.projects.filter(function (x) { return x.id === pid; })[0];
+  if (!project) return;
+  var ss = SpreadsheetApp.openById(project.spreadsheetId), sh = ss.getSheetByName('LEAD WEBSITE');
+  if (!sh) { sh = ss.insertSheet('LEAD WEBSITE'); sh.appendRow(['Thời gian', 'Họ tên', 'Số điện thoại', 'Mục đích', 'Ngân sách', 'Nhu cầu', 'Dự án', 'Trang', 'Nguồn']); sh.setFrozenRows(1); }
+  // Dấu nháy đơn giữ số 0 đầu và chặn công thức.
+  sh.appendRow([lead.at, "'" + lead.name, "'" + lead.phone, lead.goal, lead.budget, lead.need, lead.project, lead.page, "'" + lead.src]);
+}
+
+/** Chạy MỘT LẦN trong trình soạn thảo (dự án công khai) để cấp quyền gửi email và gửi thư thử. */
+function guiThuEmailForm() {
+  var to = PropertiesService.getScriptProperties().getProperty('LEAD_EMAIL');
+  if (!to) throw new Error('Chưa có thuộc tính LEAD_EMAIL: Cài đặt dự án › Thuộc tính tập lệnh › Thêm.');
+  CacheService.getScriptCache().remove('lead_0900000000');
+  Logger.log(JSON.stringify(leadResponse_({ name: 'Khách thử', phone: '0900000000', need: 'Thử form website', project: 'Thử', pid: 'VHCG' })));
 }
 
 /** JSON, hoặc JSONP khi có ?callback= hợp lệ. */
