@@ -28,7 +28,9 @@
 {"@type":"VideoObject","name":"Cập nhật dự án Vinhomes Green Paradise Cần Giờ","description":"Video cập nhật tổng quan dự án Vinhomes Green Paradise do Vinhomes TV phát hành.","thumbnailUrl":"https://i.ytimg.com/vi/3vxtsU0IRkc/maxresdefault.jpg","uploadDate":"2026-06-18","embedUrl":"https://www.youtube-nocookie.com/embed/3vxtsU0IRkc","contentUrl":"https://www.youtube.com/watch?v=3vxtsU0IRkc","publisher":{"@type":"Organization","name":"Vinhomes"}}
 ]}
 </script><!--/S:jsonld-->
-<link rel="icon" href="https://adongland.vn/wp-content/uploads/2025/09/cropped-a-dong-land-favicon-96-96-1-192x192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/pf-500-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/pf-500-vietnamese.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/pf-500i-latin.woff2" crossorigin>
@@ -107,10 +109,13 @@ p{margin:0}
 .hdr.solid{background:rgba(251,248,242,.92);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
 .hdr .in{height:100%;display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
-.brand-mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;opacity:.95}
-.brand-mark svg{width:20px;height:20px}
-.brand b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.01em;line-height:1.1}
-.brand small{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.75;margin-top:3px}
+.brand img{height:52px;width:auto;display:block}
+.brand .logo-d{display:none}
+.hdr.solid .brand .logo-l{display:none}
+.hdr.solid .brand .logo-d{display:block}
+.vh.menu .hdr .brand .logo-l{display:block}
+.vh.menu .hdr .brand .logo-d{display:none}
+.ftr .flogo{height:132px;width:auto;margin-bottom:18px}
 .nav{display:flex;gap:2px;margin-left:auto}
 .nav a{position:relative;white-space:nowrap;padding:8px 11px;font-size:14px;font-weight:500;text-decoration:none;opacity:.86;border-radius:8px;transition:opacity .2s}
 .nav a:hover,.nav a.on{opacity:1}
@@ -561,6 +566,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 }
 @media (max-width:760px){
   .vh{--hdr:64px;font-size:15.5px}
+  .brand img{height:44px}
   .stats{grid-template-columns:1fr 1fr}
   .stat{padding:16px 12px 10px 0}
   .stat+.stat{padding-left:0;border-left:0}
@@ -633,9 +639,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
 <header class="hdr" id="hdr">
   <div class="wrap in">
-    <a class="brand" href="#top" aria-label="Vinhomes Green Paradise, về đầu trang">
-      <span class="brand-mark"><svg><use href="#i-wave"/></svg></span>
-      <span><b>Green Paradise</b><small>Vinhomes Cần Giờ</small></span>
+    <a class="brand" href="#top" aria-label="Vinhomes Green Paradise Cần Giờ, về đầu trang">
+      <img class="logo-l" src="img/logo-h-light.webp" width="279" height="104" alt="Vinhomes Green Paradise Cần Giờ">
+      <img class="logo-d" src="img/logo-h.webp" width="279" height="104" alt="" aria-hidden="true">
     </a>
     <nav class="nav" id="nav" aria-label="Mục lục trang">
       <a href="#tong-quan">Tổng quan</a>
@@ -1179,6 +1185,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   <div class="wrap">
     <div class="grid">
       <div>
+        <img class="flogo" src="img/logo-stack-light.webp" width="428" height="440" alt="Logo Vinhomes Green Paradise Cần Giờ" loading="lazy" decoding="async">
         <h4>Công ty Cổ phần Đầu tư Á Đông Land</h4>
         <p>T4-01 Đường T4, Khu The Manhattan, Vinhomes Grand Park, Phường Long Bình, TP. Hồ Chí Minh</p>
         <p>Mã số thuế 0316796067</p>
